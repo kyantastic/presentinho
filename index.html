@@ -194,7 +194,7 @@
         <span>🎵</span> MUSIQUINHAS
       </button>
       <button onclick="switchTab('mural')" data-tab="mural" class="nav-btn flex items-center gap-2 px-5 py-2.5 rounded-xl font-display font-medium text-sm transition-all text-pastel-plum hover:bg-pastel-soft">
-        <span>✨</span> SOBRE VOCÊ
+        <span>✨</span> ???
       </button>
     </nav>
 
@@ -519,19 +519,19 @@
   <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-pastel-baby px-2 py-2 flex justify-around items-center z-40 shadow-[0_-4px_20px_rgba(255,105,180,0.12)]">
     <button onclick="switchTab('cartinhas')" data-tab="cartinhas" class="nav-btn active flex flex-col items-center px-3 py-1.5 rounded-xl text-[11px] font-display font-medium text-pastel-plum transition-all">
       <span class="text-lg">💌</span>
-      <span>Cartinhas</span>
+      <span>CARTINHAS</span>
     </button>
     <button onclick="switchTab('minigames')" data-tab="minigames" class="nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl text-[11px] font-display font-medium text-pastel-plum transition-all">
       <span class="text-lg">🎮</span>
-      <span>Marretão</span>
+      <span>JOGUINHOS</span>
     </button>
     <button onclick="switchTab('playlist')" data-tab="playlist" class="nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl text-[11px] font-display font-medium text-pastel-plum transition-all">
       <span class="text-lg">🎵</span>
-      <span>Playlist</span>
+      <span>PLAYLIST</span>
     </button>
     <button onclick="switchTab('mural')" data-tab="mural" class="nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl text-[11px] font-display font-medium text-pastel-plum transition-all">
       <span class="text-lg">✨</span>
-      <span>Mural</span>
+      <span>???</span>
     </button>
   </nav>
 
@@ -1165,7 +1165,7 @@
     audioEl.addEventListener('ended', nextTrack);
 
     // [EDITE AQUI 3: PACOTINHOS "SOBRE VOCÊ" (5 pacotes x 5 motivos)]
-    const pokemonPacks = [
+      const pokemonPacks = [
       [
         "Seu jeito único de ver as coisas e de falar sobre o que sente.",
         "A paciência e o carinho que você tem nas nossas conversas.",
@@ -1203,176 +1203,211 @@
       ]
     ];
 
+    const packArtPaths = [
+      "img/pacote.png",
+      "img/pacote.png",
+      "img/pacote.png",
+      "img/pacote.png",
+      "img/pacote.png"
+    ];
+
     let openedPacks = new Set();
     let activePackIdx = null;
-    let activeCardIdx = 0;
+    let remainingPackCards = [];
+    let isSwipingCard = false;
 
     function renderPacks() {
       const grid = document.getElementById('packs-grid');
-      if (!grid) return;
+      const counter = document.getElementById('packs-counter');
+      const revealArea = document.getElementById('pack-reveal-area');
+      const emptyArea = document.getElementById('packs-empty-area');
+      if (!grid || !counter || !revealArea || !emptyArea) return;
+
       grid.innerHTML = '';
       const remaining = pokemonPacks.length - openedPacks.size;
-      document.getElementById('packs-counter').textContent = remaining;
+      counter.textContent = remaining;
 
       if (remaining === 0 && activePackIdx === null) {
         grid.classList.add('hidden');
-        document.getElementById('pack-reveal-area').classList.add('hidden');
-        document.getElementById('packs-empty-area').classList.remove('hidden');
+        revealArea.classList.add('hidden');
+        emptyArea.classList.remove('hidden');
         return;
       }
 
       grid.classList.remove('hidden');
-      document.getElementById('packs-empty-area').classList.add('hidden');
+      emptyArea.classList.add('hidden');
 
       pokemonPacks.forEach((_, idx) => {
         const isOpened = openedPacks.has(idx);
         const btn = document.createElement('button');
-        btn.disabled = isOpened || activePackIdx !== null;
-        btn.onclick = (e) => openPack(idx, e);
-        btn.className = `p-4 rounded-2xl border-2 flex flex-col items-center justify-center gap-2 transition shadow-sm ${
+        btn.type = 'button';
+        // Permite abrir qualquer pacote ainda não aberto, mesmo se outro já estiver na tela
+        btn.disabled = isOpened;
+        btn.addEventListener('click', (e) => openPack(idx, e));
+        btn.className = `p-2.5 rounded-2xl border-2 flex flex-col items-center justify-center gap-1.5 transition shadow-sm ${
           isOpened
             ? 'bg-gray-100 border-gray-200 opacity-45 cursor-default'
-            : 'bg-gradient-to-b from-pastel-accent to-pastel-pink border-pastel-plum/20 text-white hover:-translate-y-1 cursor-pointer'
+            : 'bg-white border-pastel-baby hover:border-pastel-pink hover:-translate-y-1 cursor-pointer'
         }`;
+
+        const artSrc = packArtPaths[idx] || "img/pacote.png";
         btn.innerHTML = `
-          <span class="text-3xl">${isOpened ? '📭' : '🎁'}</span>
-          <span class="font-display font-bold text-xs">Pacote ${idx + 1}</span>
-          <span class="text-[10px] opacity-90">${isOpened ? 'Aberto' : '5 cartas'}</span>
+          <div class="w-full aspect-[3/4] rounded-xl overflow-hidden bg-pastel-soft flex items-center justify-center relative">
+            <img src="${artSrc}" alt="Pacote ${idx + 1}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="hidden w-full h-full items-center justify-center text-3xl">${isOpened ? '📭' : '🎁'}</span>
+          </div>
+          <span class="font-display font-bold text-xs text-pastel-plum">Pacote ${idx + 1}</span>
+          <span class="text-[10px] text-pastel-muted">${isOpened ? 'Aberto' : '5 cartas'}</span>
         `;
         grid.appendChild(btn);
       });
     }
 
     function openPack(idx, event) {
-      if (event) spawnHeartBurst(event.clientX, event.clientY);
+      if (openedPacks.has(idx)) return;
+      if (event && typeof spawnHeartBurst === 'function') {
+        try { spawnHeartBurst(event.clientX, event.clientY); } catch (_) {}
+      }
+      isSwipingCard = false;
       activePackIdx = idx;
-      activeCardIdx = 0;
-      document.getElementById('pack-reveal-area').classList.remove('hidden');
-      showCurrentPackCard();
+      remainingPackCards = pokemonPacks[idx].map((text, i) => ({ number: i + 1, text }));
+      const revealArea = document.getElementById('pack-reveal-area');
+      if (revealArea) {
+        revealArea.classList.remove('hidden');
+        revealArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      renderCardStack();
       renderPacks();
     }
 
-    function showCurrentPackCard() {
-      const cards = pokemonPacks[activePackIdx];
-      document.getElementById('pack-card-progress').textContent = `Pacote ${activePackIdx + 1} • Carta ${activeCardIdx + 1} de ${cards.length}`;
-      document.getElementById('pack-card-text').textContent = cards[activeCardIdx];
-      document.getElementById('btn-next-card').textContent =
-        activeCardIdx < cards.length - 1 ? 'Próxima carta →' : 'Finalizar pacote ✔';
+    function closePackPreview() {
+      activePackIdx = null;
+      remainingPackCards = [];
+      isSwipingCard = false;
+      const revealArea = document.getElementById('pack-reveal-area');
+      if (revealArea) revealArea.classList.add('hidden');
+      renderPacks();
     }
 
-    function nextPackCard() {
-      const cards = pokemonPacks[activePackIdx];
-      if (activeCardIdx < cards.length - 1) {
-        activeCardIdx++;
-        showCurrentPackCard();
-      } else {
+    function renderCardStack() {
+      const stack = document.getElementById('pokemon-card-stack');
+      const progress = document.getElementById('pack-card-progress');
+      if (!stack || !progress) return;
+
+      const total = pokemonPacks[activePackIdx].length;
+      progress.textContent = `Pacote ${activePackIdx + 1} • ${remainingPackCards.length} de ${total} carta(s) na pilha`;
+      stack.innerHTML = '';
+
+      if (remainingPackCards.length === 0) {
         openedPacks.add(activePackIdx);
         activePackIdx = null;
+        isSwipingCard = false;
         document.getElementById('pack-reveal-area').classList.add('hidden');
         renderPacks();
+        return;
       }
+
+      // Renderiza de trás pra frente para a carta 0 ficar no topo
+      for (let i = remainingPackCards.length - 1; i >= 0; i--) {
+        const cardData = remainingPackCards[i];
+        const depth = Math.min(i, 4);
+        const cardEl = document.createElement('div');
+        const isTop = i === 0;
+
+        cardEl.className = `absolute inset-0 rounded-2xl border-2 p-5 flex flex-col justify-between shadow-xl transition-all duration-300 ${
+          isTop
+            ? 'bg-gradient-to-br from-white via-pastel-bg to-pastel-soft border-pastel-pink cursor-grab active:cursor-grabbing z-30'
+            : 'bg-white border-pastel-baby pointer-events-none'
+        }`;
+
+        const rot = isTop ? 0 : (i % 2 === 0 ? depth * 1.6 : -depth * 1.6);
+        cardEl.style.transform = `translateY(${depth * 6}px) translateX(${(i % 2 === 0 ? 1 : -1) * depth * 3}px) scale(${1 - depth * 0.035}) rotate(${rot}deg)`;
+        cardEl.style.zIndex = String(40 - i);
+
+        cardEl.innerHTML = `
+          <div class="flex items-center justify-between text-[11px] font-bold text-pastel-pink uppercase tracking-wider">
+            <span>★ Carta #${cardData.number}</span>
+            <span>PKMN • LOVE</span>
+          </div>
+          <div class="my-auto py-3">
+            <div class="text-3xl mb-2">💖</div>
+            <p class="font-display text-base sm:text-lg font-semibold text-pastel-plum leading-snug">${cardData.text}</p>
+          </div>
+          <div class="text-[10px] text-pastel-muted font-semibold">
+            ${isTop ? 'Clique para deslizar →' : ''}
+          </div>
+        `;
+
+        if (isTop) {
+          let startX = 0;
+          let dragged = false;
+          cardEl.addEventListener('pointerdown', (e) => {
+            if (isSwipingCard) return;
+            startX = e.clientX;
+            dragged = false;
+            cardEl.setPointerCapture(e.pointerId);
+          });
+          cardEl.addEventListener('pointermove', (e) => {
+            if (!startX || isSwipingCard) return;
+            const dx = e.clientX - startX;
+            if (Math.abs(dx) > 8) dragged = true;
+            if (dragged) {
+              cardEl.style.transition = 'none';
+              cardEl.style.transform = `translateX(${dx}px) rotate(${dx * 0.06}deg)`;
+            }
+          });
+          cardEl.addEventListener('pointerup', (e) => {
+            if (!startX || isSwipingCard) return;
+            const dx = e.clientX - startX;
+            startX = 0;
+            if (Math.abs(dx) > 65) {
+              dismissTopCard(cardEl, dx >= 0 ? 1 : -1);
+            } else if (!dragged) {
+              dismissTopCard(cardEl, 1);
+            } else {
+              cardEl.style.transition = 'transform 0.2s ease-out';
+              cardEl.style.transform = 'translateX(0px) rotate(0deg)';
+            }
+          });
+          cardEl.addEventListener('click', () => dismissTopCard(cardEl, 1));
+        }
+
+        stack.appendChild(cardEl);
+      }
+    }
+
+    function dismissTopCard(cardEl, dir = 1) {
+      if (isSwipingCard || remainingPackCards.length === 0) return;
+      isSwipingCard = true;
+      cardEl.style.transition = 'transform 0.32s ease-out, opacity 0.32s ease-out';
+      cardEl.style.transform = `translateX(${dir * 145}%) rotate(${dir * 18}deg)`;
+      cardEl.style.opacity = '0';
+
+      setTimeout(() => {
+        remainingPackCards.shift();
+        isSwipingCard = false;
+        renderCardStack();
+      }, 300);
     }
 
     function resetPacks() {
       openedPacks.clear();
       activePackIdx = null;
-      activeCardIdx = 0;
-      document.getElementById('pack-reveal-area').classList.add('hidden');
+      remainingPackCards = [];
+      isSwipingCard = false;
+      const revealArea = document.getElementById('pack-reveal-area');
+      if (revealArea) revealArea.classList.add('hidden');
       renderPacks();
     }
-    // ==================== SUB-ABAS DE MINI GAMES ====================
-    function switchGameTab(gtab) {
-      document.querySelectorAll('.game-subtab-content').forEach(el => el.classList.add('hidden'));
-      const target = document.getElementById('gtab-' + gtab);
-      if (target) target.classList.remove('hidden');
 
-      document.querySelectorAll('.game-subtab-btn').forEach(btn => {
-        const active = btn.dataset.gtab === gtab;
-        btn.classList.toggle('bg-pastel-pink', active);
-        btn.classList.toggle('text-white', active);
-        btn.classList.toggle('bg-white', !active);
-        btn.classList.toggle('text-pastel-plum', !active);
-      });
-
-      if (gtab === 'marretao') {
-        if (typeof resizeGameCanvas === 'function' && typeof drawGame === 'function') {
-          setTimeout(() => { resizeGameCanvas(); drawGame(); }, 50);
-        }
-      } else if (gtab === 'sudoku') {
-        if (typeof loadOrCreateSudoku === 'function') loadOrCreateSudoku();
-      } else if (gtab === 'sonic') {
-        if (typeof drawSonic === 'function') drawSonic();
-      }
-    }
-
-    globalThis.switchGameTab = switchGameTab;
-    window.switchGameTab = switchGameTab;
-
-    // ==================== SUDOKU (SAVE + ANTI-REPETIÇÃO) ====================
-    const SUDOKU_BANK = [
-      '530070000600195000098000060800060003400803001700020006060000280000419005000080079',
-      '534678912672195348198342567859761423426853791713924856961537284287419635345286179'
-    ];
-    let sudokuLevel = 'normal';
-    let sudokuSolution = [];
-    let sudokuPuzzle = [];
-    let sudokuBoard = [];
-    let sudokuSelected = null;
-
-    function selectSudokuLevel(lvl) {
-      sudokuLevel = lvl;
-      ['normal', 'medio', 'dificil'].forEach(l => {
-        const b = document.getElementById('sdk-lvl-' + l);
-        if (!b) return;
-        b.classList.toggle('bg-pastel-pink', l === lvl);
-        b.classList.toggle('text-white', l === lvl);
-        b.classList.toggle('bg-white', l !== lvl);
-        b.classList.toggle('text-pastel-plum', l !== lvl);
-      });
-      loadOrCreateSudoku();
-    }
-
-    function generatePermutedSudoku(lastSig) {
-      const base = SUDOKU_BANK[1].split('').map(Number);
-      const sol = [];
-      for (let r = 0; r < 9; r++) sol.push(base.slice(r * 9, r * 9 + 9));
-
-      let attempts = 0;
-      let candidate;
-      do {
-        const map = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-        for (let i = 9; i > 1; i--) {
-          const j = 1 + Math.floor(Math.random() * i);
-          [map[i], map[j]] = [map[j], map[i]];
-        }
-        candidate = sol.map(row => row.map(v => map[v]));
-        attempts++;
-      } while (JSON.stringify(candidate) === lastSig && attempts < 10);
-
-      const holes = sudokuLevel === 'normal' ? 32 : sudokuLevel === 'medio' ? 44 : 52;
-      const puz = candidate.map(r => r.slice());
-      let removed = 0;
-      while (removed < holes) {
-        const r = Math.floor(Math.random() * 9);
-        const c = Math.floor(Math.random() * 9);
-        if (puz[r][c] !== 0) {
-          puz[r][c] = 0;
-          removed++;
-        }
-      }
-      return { solution: candidate, puzzle: puz };
-    }
-
-    function saveSudokuState() {
-      localStorage.setItem('manu_sudoku_state_' + sudokuLevel, JSON.stringify({
-        solution: sudokuSolution,
-        puzzle: sudokuPuzzle,
-        board: sudokuBoard
-      }));
-    }
+    window.openPack = openPack;
+    window.closePackPreview = closePackPreview;
+    window.resetPacks = resetPacks;
+    
 
     function loadOrCreateSudoku() {
-      const saved = localStorage.getItem('manu_sudoku_state_' + sudokuLevel);
+           const saved = localStorage.getItem('manu_sudoku_state_' + sudokuLevel);
+
       if (saved) {
         try {
           const data = JSON.parse(saved);
