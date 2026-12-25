@@ -1617,7 +1617,42 @@
       drawSonic();
       requestAnimationFrame(sonicLoop);
     }
+function switchGameTab(tab) {
+  document.querySelectorAll('.game-subtab-btn').forEach(btn => {
+    const active = btn.dataset.gtab === tab;
+    btn.classList.toggle('active', active);
+    btn.classList.toggle('bg-pastel-pink', active);
+    btn.classList.toggle('text-white', active);
+    btn.classList.toggle('bg-white', !active);
+    btn.classList.toggle('text-pastel-plum', !active);
+  });
+  document.querySelectorAll('.game-subtab-content').forEach(el => {
+    el.classList.toggle('hidden', el.id !== 'gtab-' + tab);
+    el.classList.toggle('block', el.id === 'gtab-' + tab);
+  });
+  if (tab === 'sudoku' && typeof renderSudokuBoard === 'function') {
+    renderSudokuBoard();
+  }
+}
 
+function selectSudokuLevel(lvl) {
+  if (typeof sudokuLevel !== 'undefined') {
+    sudokuLevel = lvl;
+  }
+  ['normal', 'medio', 'dificil'].forEach(l => {
+    const btn = document.getElementById('sdk-lvl-' + l);
+    if (!btn) return;
+    btn.classList.toggle('bg-pastel-pink', l === lvl);
+    btn.classList.toggle('text-white', l === lvl);
+    btn.classList.toggle('bg-white', l !== lvl);
+    btn.classList.toggle('text-pastel-plum', l !== lvl);
+  });
+  if (typeof loadOrCreateSudoku === 'function') {
+    loadOrCreateSudoku();
+  }
+}
+
+    window.switchGameTab = switchGameTab;
     window.selectSudokuLevel = selectSudokuLevel;
     window.inputSudokuNum = inputSudokuNum;
     window.newSudokuGame = newSudokuGame;
