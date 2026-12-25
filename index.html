@@ -252,72 +252,152 @@
       </div>
     </section>
 
-    <!-- ==================== ABA 2: MINI GAMES (MARRETÃO) ==================== -->
+    <!-- ==================== ABA 2: MINI GAMES (MARRETÃO, SUDOKU & SONIC) ==================== -->
     <section id="tab-minigames" class="tab-content">
-      <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-5 sm:p-7 shadow-lg border border-pastel-baby/60">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-          <div>
-            <h2 class="font-pixel text-base sm:text-lg text-pastel-plum leading-relaxed"><span class="text-pastel-pink">MARRETÃO</span></h2>
-            <p class="text-xs text-pastel-muted">Hackeie os 3 PCs nas salas e fuja do MARRETÃO D:!</p>
+      <!-- Sub-navegação dos Jogos -->
+      <div class="flex flex-wrap justify-center gap-2 mb-5">
+        <button onclick="switchGameTab('marretao')" data-gtab="marretao" class="game-subtab-btn active font-display font-semibold text-xs sm:text-sm px-4 py-2 rounded-full bg-pastel-pink text-white shadow transition">
+          MARRETÃO
+        </button>
+        <button onclick="switchGameTab('sudoku')" data-gtab="sudoku" class="game-subtab-btn font-display font-semibold text-xs sm:text-sm px-4 py-2 rounded-full bg-white text-pastel-plum border border-pastel-baby hover:bg-pastel-soft transition">
+          SUDOKU
+        </button>
+        <button onclick="switchGameTab('sonic')" data-gtab="sonic" class="game-subtab-btn font-display font-semibold text-xs sm:text-sm px-4 py-2 rounded-full bg-white text-pastel-plum border border-pastel-baby hover:bg-pastel-soft transition">
+          SONIC
+        </button>
+      </div>
+
+      <!-- SUB-ABA: MARRETÃO -->
+      <div id="gtab-marretao" class="game-subtab-content block">
+        <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-5 sm:p-7 shadow-lg border border-pastel-baby/60">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+            <div>
+              <h2 class="font-pixel text-base sm:text-lg text-pastel-plum leading-relaxed"><span class="text-pastel-pink">MARRETÃO</span></h2>
+              <p class="text-xs text-pastel-muted">Hackeie os 3 PCs nas salas e fuja do MARRETÃO D:</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="pc-counter" class="font-pixel text-xs bg-pastel-plum text-white px-3 py-2 rounded-xl shadow">
+                PC: 0/3
+              </span>
+              <button onclick="resetGame()" class="text-xs font-display font-semibold bg-pastel-soft hover:bg-pastel-baby text-pastel-plum px-3 py-2 rounded-xl transition">
+                DE NOVO!
+              </button>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <span id="pc-counter" class="font-pixel text-xs bg-pastel-plum text-white px-3 py-2 rounded-xl shadow">
-              PC: 0/3
-            </span>
-            <button onclick="resetGame()" class="text-xs font-display font-semibold bg-pastel-soft hover:bg-pastel-baby text-pastel-plum px-3 py-2 rounded-xl transition">
-              DE NOVO!
+
+          <!-- Área do Canvas com vinheta de perigo e overlays -->
+          <div class="relative w-full max-w-[520px] mx-auto bg-black rounded-xl overflow-hidden shadow-2xl border-4 border-pastel-plum aspect-square">
+            <canvas id="gameCanvas" class="w-full h-full block"></canvas>
+            <div id="danger-vignette"></div>
+
+            <div id="game-over-overlay" class="hidden absolute inset-0 bg-black/85 flex flex-col items-center justify-center p-6 text-center z-20">
+              <div class="text-4xl mb-3">💥</div>
+              <h3 class="font-pixel text-white text-sm sm:text-base mb-2 leading-relaxed">Você foi pega!</h3>
+              <p class="text-pastel-baby text-xs mb-6">Tenta de novo, amor. Eu sei que você consegue escapar..</p>
+              <button onclick="resetGame()" class="font-pixel text-xs bg-pastel-pink hover:bg-pastel-accent text-white px-5 py-3 rounded-xl shadow-lg transition transform active:scale-95">
+                DE NOVO!
+              </button>
+            </div>
+
+            <div id="victory-overlay" class="hidden absolute inset-0 bg-pastel-plum/90 flex flex-col items-center justify-center p-6 text-center z-20">
+              <div class="text-4xl mb-3">🎉</div>
+              <h3 class="font-pixel text-pastel-baby text-sm sm:text-base mb-3 leading-relaxed">Você escapou!</h3>
+              <p class="text-white text-sm font-display mb-6">UHUL, PARABÉNS AMOOORR!!</p>
+              <button onclick="resetGame()" class="font-pixel text-xs bg-white text-pastel-plum hover:bg-pastel-soft px-5 py-3 rounded-xl shadow-lg transition transform active:scale-95">
+                DE NOVO!
+              </button>
+            </div>
+          </div>
+
+          <p class="hidden sm:block text-center text-xs text-pastel-muted mt-3">
+            Use <strong>Setas</strong> para andar • Segure <strong>E</strong> perto de um PC para hackear.
+          </p>
+
+          <div class="mt-5 flex items-center justify-between gap-4 max-w-[440px] mx-auto px-2 select-none">
+            <div class="grid grid-cols-3 gap-1.5" aria-label="Controles de direção">
+              <div></div>
+              <button id="btn-up" aria-label="Mover para cima" class="game-ctrl-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-pastel-soft border-2 border-pastel-baby text-pastel-plum font-bold text-lg shadow flex items-center justify-center">▲</button>
+              <div></div>
+              <button id="btn-left" aria-label="Mover para esquerda" class="game-ctrl-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-pastel-soft border-2 border-pastel-baby text-pastel-plum font-bold text-lg shadow flex items-center justify-center">◀</button>
+              <button id="btn-down" aria-label="Mover para baixo" class="game-ctrl-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-pastel-soft border-2 border-pastel-baby text-pastel-plum font-bold text-lg shadow flex items-center justify-center">▼</button>
+              <button id="btn-right" aria-label="Mover para direita" class="game-ctrl-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-pastel-soft border-2 border-pastel-baby text-pastel-plum font-bold text-lg shadow flex items-center justify-center">▶</button>
+            </div>
+
+            <button id="btn-hack" aria-label="Segurar para hackear PC" class="game-ctrl-btn px-6 py-7 sm:px-7 sm:py-8 rounded-2xl bg-pastel-accent border-2 border-pastel-pink text-white font-pixel text-[10px] sm:text-xs shadow-lg flex flex-col items-center justify-center gap-2">
+              <span class="text-2xl">💻</span>
+              <span>HACKEAR</span>
             </button>
           </div>
         </div>
+      </div>
 
-        <!-- Área do Canvas com vinheta de perigo e overlays -->
-        <div class="relative w-full max-w-[520px] mx-auto bg-black rounded-xl overflow-hidden shadow-2xl border-4 border-pastel-plum aspect-square">
-          <canvas id="gameCanvas" class="w-full h-full block"></canvas>
+      <!-- SUB-ABA: SUDOKU -->
+      <div id="gtab-sudoku" class="game-subtab-content hidden">
+        <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-5 sm:p-7 shadow-lg border border-pastel-baby/60 max-w-xl mx-auto text-center">
+          <h2 class="font-display text-2xl font-bold text-pastel-pink mb-1">SUDOKU</h2>
+          <p class="text-xs text-pastel-muted mb-4">Não se preocupa! Tudo é salvo se você não tiver terminado.</p>
 
-          <!-- Efeito vermelho de proximidade -->
-          <div id="danger-vignette"></div>
-
-          <!-- Overlay: Game Over -->
-          <div id="game-over-overlay" class="hidden absolute inset-0 bg-black/85 flex flex-col items-center justify-center p-6 text-center z-20">
-            <div class="text-4xl mb-3">💥</div>
-            <h3 class="font-pixel text-white text-sm sm:text-base mb-2 leading-relaxed">Você foi pega!</h3>
-            <p class="text-pastel-baby text-xs mb-6">Tenta de novo, amor. Eu sei que você consegue escapar.</p>
-            <button onclick="resetGame()" class="font-pixel text-xs bg-pastel-pink hover:bg-pastel-accent text-white px-5 py-3 rounded-xl shadow-lg transition transform active:scale-95">
-              DE NOVO!
-            </button>
+          <div class="flex justify-center gap-2 mb-4">
+            <button onclick="selectSudokuLevel('normal')" id="sdk-lvl-normal" class="px-4 py-1.5 rounded-full text-xs font-display font-bold border border-pastel-baby transition bg-pastel-pink text-white">Normal</button>
+            <button onclick="selectSudokuLevel('medio')" id="sdk-lvl-medio" class="px-4 py-1.5 rounded-full text-xs font-display font-bold border border-pastel-baby transition bg-white text-pastel-plum">Médio</button>
+            <button onclick="selectSudokuLevel('dificil')" id="sdk-lvl-dificil" class="px-4 py-1.5 rounded-full text-xs font-display font-bold border border-pastel-baby transition bg-white text-pastel-plum">Difícil</button>
           </div>
 
-          <!-- Overlay: Vitória -->
-          <div id="victory-overlay" class="hidden absolute inset-0 bg-pastel-plum/90 flex flex-col items-center justify-center p-6 text-center z-20">
-            <div class="text-4xl mb-3">🎉</div>
-            <h3 class="font-pixel text-pastel-baby text-sm sm:text-base mb-3 leading-relaxed">Você escapou!</h3>
-            <p class="text-white text-sm font-display mb-6">UHUL, PARABÉNS AMOOORR!!</p>
-            <button onclick="resetGame()" class="font-pixel text-xs bg-white text-pastel-plum hover:bg-pastel-soft px-5 py-3 rounded-xl shadow-lg transition transform active:scale-95">
-              DE NOVO!
-            </button>
-          </div>
-        </div>
+          <div id="sudoku-status" class="text-xs font-bold text-pastel-pink mb-3 min-h-[18px]"></div>
+          <div id="sudoku-board" class="grid grid-cols-9 max-w-[360px] mx-auto border-2 border-pastel-plum rounded-lg overflow-hidden shadow-md bg-white mb-4"></div>
 
-        <!-- Dica de controles desktop -->
-        <p class="hidden sm:block text-center text-xs text-pastel-muted mt-3">
-          Use <strong>Setas</strong> para andar • Segure <strong>E</strong> perto de um PC para hackear.
-        </p>
-
-        <!-- Controles Touch / Mobile -->
-        <div class="mt-5 flex items-center justify-between gap-4 max-w-[440px] mx-auto px-2 select-none">
-          <div class="grid grid-cols-3 gap-1.5" aria-label="Controles de direção">
-            <div></div>
-            <button id="btn-up" aria-label="Mover para cima" class="game-ctrl-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-pastel-soft border-2 border-pastel-baby text-pastel-plum font-bold text-lg shadow flex items-center justify-center">▲</button>
-            <div></div>
-            <button id="btn-left" aria-label="Mover para esquerda" class="game-ctrl-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-pastel-soft border-2 border-pastel-baby text-pastel-plum font-bold text-lg shadow flex items-center justify-center">◀</button>
-            <button id="btn-down" aria-label="Mover para baixo" class="game-ctrl-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-pastel-soft border-2 border-pastel-baby text-pastel-plum font-bold text-lg shadow flex items-center justify-center">▼</button>
-            <button id="btn-right" aria-label="Mover para direita" class="game-ctrl-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-pastel-soft border-2 border-pastel-baby text-pastel-plum font-bold text-lg shadow flex items-center justify-center">▶</button>
+          <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 max-w-[360px] mx-auto mb-4">
+            <button onclick="inputSudokuNum(1)" class="p-2 rounded-lg bg-pastel-soft hover:bg-pastel-baby font-display font-bold text-pastel-plum text-sm">1</button>
+            <button onclick="inputSudokuNum(2)" class="p-2 rounded-lg bg-pastel-soft hover:bg-pastel-baby font-display font-bold text-pastel-plum text-sm">2</button>
+            <button onclick="inputSudokuNum(3)" class="p-2 rounded-lg bg-pastel-soft hover:bg-pastel-baby font-display font-bold text-pastel-plum text-sm">3</button>
+            <button onclick="inputSudokuNum(4)" class="p-2 rounded-lg bg-pastel-soft hover:bg-pastel-baby font-display font-bold text-pastel-plum text-sm">4</button>
+            <button onclick="inputSudokuNum(5)" class="p-2 rounded-lg bg-pastel-soft hover:bg-pastel-baby font-display font-bold text-pastel-plum text-sm">5</button>
+            <button onclick="inputSudokuNum(6)" class="p-2 rounded-lg bg-pastel-soft hover:bg-pastel-baby font-display font-bold text-pastel-plum text-sm">6</button>
+            <button onclick="inputSudokuNum(7)" class="p-2 rounded-lg bg-pastel-soft hover:bg-pastel-baby font-display font-bold text-pastel-plum text-sm">7</button>
+            <button onclick="inputSudokuNum(8)" class="p-2 rounded-lg bg-pastel-soft hover:bg-pastel-baby font-display font-bold text-pastel-plum text-sm">8</button>
+            <button onclick="inputSudokuNum(9)" class="p-2 rounded-lg bg-pastel-soft hover:bg-pastel-baby font-display font-bold text-pastel-plum text-sm">9</button>
+            <button onclick="inputSudokuNum(0)" class="p-2 rounded-lg bg-pastel-plum text-white font-display font-bold text-xs">Apagar</button>
           </div>
 
-          <button id="btn-hack" aria-label="Segurar para hackear PC" class="game-ctrl-btn px-6 py-7 sm:px-7 sm:py-8 rounded-2xl bg-pastel-accent border-2 border-pastel-pink text-white font-pixel text-[10px] sm:text-xs shadow-lg flex flex-col items-center justify-center gap-2">
-            <span class="text-2xl">💻</span>
-            <span>HACKEAR</span>
+          <button onclick="newSudokuGame(true)" class="text-xs font-display font-semibold bg-pastel-soft hover:bg-pastel-baby text-pastel-plum px-4 py-2 rounded-full transition">
+            JOGAR DE NOVO!
           </button>
+        </div>
+      </div>
+
+      <!-- SUB-ABA: SONIC PIXEL -->
+      <div id="gtab-sonic" class="game-subtab-content hidden">
+        <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-5 sm:p-7 shadow-lg border border-pastel-baby/60 max-w-2xl mx-auto text-center">
+          <h2 class="font-pixel text-base sm:text-lg text-pastel-pink mb-1">SONIC</h2>
+          <p class="text-xs text-pastel-muted mb-4">VRUM VRUM VRUM! Pega os anel!</p>
+
+          <div class="flex justify-center gap-2 mb-4">
+            <button onclick="setSonicLevel('normal')" id="snc-lvl-normal" class="px-4 py-1.5 rounded-full text-xs font-display font-bold border border-pastel-baby transition bg-blue-500 text-white">Normal</button>
+            <button onclick="setSonicLevel('medio')" id="snc-lvl-medio" class="px-4 py-1.5 rounded-full text-xs font-display font-bold border border-pastel-baby transition bg-white text-pastel-plum">Médio</button>
+            <button onclick="setSonicLevel('dificil')" id="snc-lvl-dificil" class="px-4 py-1.5 rounded-full text-xs font-display font-bold border border-pastel-baby transition bg-white text-pastel-plum">Difícil</button>
+          </div>
+
+          <div class="flex justify-center gap-4 mb-3 font-pixel text-xs text-pastel-plum">
+            <span>Anéis: <span id="sonic-rings" class="text-amber-500">0</span></span>
+            <span>Pontos: <span id="sonic-score">0</span></span>
+          </div>
+
+          <div class="relative w-full max-w-[520px] mx-auto rounded-2xl overflow-hidden border-4 border-pastel-plum bg-sky-300 shadow-xl">
+            <canvas id="sonicCanvas" width="520" height="240" class="w-full h-auto block"></canvas>
+            <div id="sonic-overlay" class="hidden absolute inset-0 bg-black/75 flex flex-col items-center justify-center p-4 text-white">
+              <p class="font-pixel text-sm mb-3">Eitchaa! Você bateu no espinho!</p>
+              <button onclick="startSonicGame()" class="font-pixel text-xs bg-blue-500 hover:bg-blue-400 px-5 py-3 rounded-xl">DE NOVO!</button>
+            </div>
+          </div>
+
+          <div class="mt-4 flex justify-center gap-3">
+            <button onclick="sonicJump()" class="font-pixel text-xs bg-blue-500 hover:bg-blue-600 text-white px-7 py-4 rounded-2xl shadow-lg active:scale-95 transition">
+              PULAR
+            </button>
+            <button onclick="startSonicGame()" class="font-display font-bold text-xs bg-pastel-soft text-pastel-plum px-5 py-4 rounded-2xl shadow hover:bg-pastel-baby transition">
+              Iniciar / Reiniciar
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -386,36 +466,53 @@
         <div class="space-y-2.5" id="playlist-list"></div>
       </div>
     </section>
-    <!-- ==================== ABA 4: MURAL DE MOTIVOS ==================== -->
+    <!-- ==================== ABA 4: SOBRE VOCÊ (PACOTINHOS POKÉMON) ==================== -->
     <section id="tab-mural" class="tab-content">
       <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-10 shadow-lg border border-pastel-baby/60 text-center max-w-2xl mx-auto">
-        <div class="mb-6">
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-pastel-plum">Motivos que eu amo você 💌</h2>
-          <p class="text-sm text-pastel-muted mt-1">Sempre que precisar de um lembrete, clica aqui embaixo.</p>
+        <div class="mb-5">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-pastel-plum">✨</h2>
+          <p class="text-sm text-pastel-muted mt-1">Comprei 5 pacotinhos de pokémon... O que será que tem?.</p>
         </div>
 
         <div class="inline-block bg-pastel-soft px-4 py-1.5 rounded-full text-xs font-bold text-pastel-plum mb-6 border border-pastel-baby">
-          <span id="reasons-counter">0 / 12</span> motivos descobertos
+          <span id="packs-counter">5</span> pacotinho(s) restante(s)
         </div>
 
-        <div id="reason-card" class="min-h-[160px] bg-pastel-bg border-2 border-dashed border-pastel-accent rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center mb-7 shadow-inner transition-all duration-300">
-          <span id="reason-emoji" class="text-4xl mb-3">💖</span>
-          <p id="reason-text" class="font-display text-lg sm:text-2xl font-semibold text-pastel-plum leading-snug">
-            Pronta para descobrir o primeiro motivo?
+        <!-- Grade dos 5 Pacotinhos -->
+        <div id="packs-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6"></div>
+
+        <!-- Carta revelada do pacote aberto -->
+        <div id="pack-reveal-area" class="hidden bg-pastel-bg border-2 border-pastel-accent rounded-3xl p-6 mb-6 shadow-inner">
+          <p id="pack-card-progress" class="text-xs font-bold text-pastel-pink uppercase tracking-wider mb-2">Carta 1 de 5</p>
+          <div class="min-h-[120px] flex flex-col items-center justify-center bg-white rounded-2xl p-5 border-2 border-dashed border-pastel-baby mb-4">
+            <span class="text-3xl mb-2">💖</span>
+            <p id="pack-card-text" class="font-display text-lg sm:text-xl font-semibold text-pastel-plum"></p>
+          </div>
+          <button id="btn-next-card" onclick="nextPackCard()" class="font-display font-bold text-sm bg-pastel-pink hover:bg-pastel-accent text-white px-6 py-3 rounded-2xl shadow transition active:scale-95">
+            Próxima carta →
+          </button>
+        </div>
+
+        <!-- Final: acabou o dinheiro e os pacotes -->
+        <div id="packs-empty-area" class="hidden bg-pastel-soft border-2 border-pastel-baby rounded-3xl p-6 sm:p-8">
+          <div class="w-36 h-36 mx-auto mb-4 rounded-2xl overflow-hidden border-2 border-pastel-baby bg-white flex items-center justify-center shadow">
+            <!-- Coloque o seu desenho em img/kyan-triste.png -->
+            <img src="img/kyan-triste.png" alt="Kyan tristinho" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <span class="text-6xl hidden">🥺</span>
+          </div>
+          <p class="font-display text-lg sm:text-xl font-bold text-pastel-plum leading-relaxed mb-4">
+            "acabou o dinheiro... e os meus pacotes... mas eu te amo muito, bebê!"
           </p>
+          <button onclick="resetPacks()" class="text-xs font-display font-semibold bg-white text-pastel-plum border border-pastel-baby px-5 py-2.5 rounded-full hover:bg-pastel-bg transition">
+            Abrir os pacotinhos de novo ↻
+          </button>
         </div>
-
-        <button id="btn-draw-reason" onclick="drawReason(event)" class="font-display font-bold text-base sm:text-lg bg-pastel-pink hover:bg-pastel-accent text-white px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition transform active:scale-95">
-          Sortear um motivo ✨
-        </button>
       </div>
     </section>
 
-  </div>
-
   <!-- Rodapé discreto -->
   <footer class="relative z-10 text-center text-xs text-pastel-muted mt-10 px-4">
-    Feito com muito carinho pelo Kyan para a Manuzis 💖
+    Espero que tenha gostado, meu amor...
   </footer>
 
   <!-- Navegação Mobile (Bottom Bar) -->
@@ -909,7 +1006,7 @@
         title: "Ter o coração no chão",
         artist: "ANAVITÓRIA",
         emoji: "💗",
-        cover: "img/capa1.jpg",
+        cover: "img/capa1.png",
         dedication: "É assim que eu me sinto todas ás vezes em que estou com você.",
         src: "media/musica1.mp3",
         durationSec: 194
@@ -918,7 +1015,7 @@
         title: "Último Romance",
         artist: "Los Hermanos",
         emoji: "🌑",
-        cover: "img/capa2.jpg",
+        cover: "img/capa2.png",
         dedication: "Assim que eu percebi esse sentimento... Foi como...",
         src: "media/musica2.mp3",
         durationSec: 264
@@ -927,7 +1024,7 @@
         title: "Easy",
         artist: "Camila Cabello",
         emoji: "✨",
-        cover: "img/capa3.jpg",
+        cover: "img/capa3.png",
         dedication: "E eu acho incrivel como você consegue me fazer sentir a pessoa mais especial do universo.",
         src: "media/musica3.mp3",
         durationSec: 194
@@ -1067,71 +1164,440 @@
     });
     audioEl.addEventListener('ended', nextTrack);
 
-    // [EDITE AQUI 3: MURAL DE MOTIVOS]
-    const reasons = [
-      "Seu jeito único de ver as coisas e de falar sobre o que sente.",
-      "Como a gente consegue rir das mesmas bobagens e memes.",
-      "A paciência e o carinho que você tem nas nossas conversas.",
-      "Sua força enorme, mesmo nos dias que parecem mais difíceis.",
-      "O quanto você me faz querer ser uma pessoa melhor.",
-      "O seu gosto musical e as coisas que você gosta de compartilhar.",
-      "A sensação boa de esperar o fim da noite só pra falar com você.",
-      "Como você consegue me acalmar só por estar ali.",
-      "A sua sinceridade, mesmo quando o assunto é complicado.",
-      "O carinho que você demonstra nos pequenos detalhes.",
-      "Como eu me sinto eu mesmo quando tô conversando com você.",
-      "Simplesmente porque você existe do jeitinho que você é. 💖"
+    // [EDITE AQUI 3: PACOTINHOS "SOBRE VOCÊ" (5 pacotes x 5 motivos)]
+    const pokemonPacks = [
+      [
+        "Seu jeito único de ver as coisas e de falar sobre o que sente.",
+        "A paciência e o carinho que você tem nas nossas conversas.",
+        "Sua força enorme, mesmo nos dias que parecem mais difíceis.",
+        "O quanto você me faz querer ser uma pessoa melhor.",
+        "O seu gosto musical e as coisas que você gosta de compartilhar."
+      ],
+      [
+        "A sensação boa de esperar o fim da noite só pra falar com você.",
+        "Como você consegue me acalmar só por estar ali.",
+        "A sua sinceridade, mesmo quando o assunto é complicado.",
+        "O carinho que você demonstra nos pequenos detalhes.",
+        "Como eu me sinto eu mesmo quando tô conversando com você."
+      ],
+      [
+        "O seu sorriso (mesmo quando eu só consigo imaginar).",
+        "O jeito que você se importa com as pessoas que ama.",
+        "As risadas que a gente dá das mesmas bobagens.",
+        "O fato de você tornar qualquer dia chato muito mais leve.",
+        "Como você me faz sentir especial todos os dias."
+      ],
+      [
+        "A sua inteligência e criatividade em tudo que você faz.",
+        "A forma como você me apoia e torce por mim.",
+        "As nossas conversas aleatórias que viram as melhores memórias.",
+        "O seu jeitinho fofo quando fica animada com alguma coisa.",
+        "Como eu amo ouvir você falando sobre o seu dia."
+      ],
+      [
+        "Você ser a minha pessoa favorita no mundo inteiro.",
+        "A nossa conexão que não diminui com nada.",
+        "Todos os planos que eu ainda quero realizar com você.",
+        "O simples fato de você existir do jeitinho que você é.",
+        "Porque eu te amo muito, bebê! 💖"
+      ]
     ];
 
-    const discovered = new Set();
+    let openedPacks = new Set();
+    let activePackIdx = null;
+    let activeCardIdx = 0;
 
-    function drawReason(event) {
-      if (event) spawnHeartBurst(event.clientX, event.clientY);
+    function renderPacks() {
+      const grid = document.getElementById('packs-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const remaining = pokemonPacks.length - openedPacks.size;
+      document.getElementById('packs-counter').textContent = remaining;
 
-      let available = reasons.map((_, i) => i).filter(i => !discovered.has(i));
-      if (available.length === 0) available = reasons.map((_, i) => i);
-      const idx = available[Math.floor(Math.random() * available.length)];
-      discovered.add(idx);
+      if (remaining === 0 && activePackIdx === null) {
+        grid.classList.add('hidden');
+        document.getElementById('pack-reveal-area').classList.add('hidden');
+        document.getElementById('packs-empty-area').classList.remove('hidden');
+        return;
+      }
 
-      const card = document.getElementById('reason-card');
-      const textEl = document.getElementById('reason-text');
-      card.style.transform = 'scale(0.95)';
-      setTimeout(() => {
-        textEl.textContent = reasons[idx];
-        document.getElementById('reasons-counter').textContent = `${discovered.size} / ${reasons.length}`;
-        card.style.transform = 'scale(1)';
-      }, 150);
+      grid.classList.remove('hidden');
+      document.getElementById('packs-empty-area').classList.add('hidden');
+
+      pokemonPacks.forEach((_, idx) => {
+        const isOpened = openedPacks.has(idx);
+        const btn = document.createElement('button');
+        btn.disabled = isOpened || activePackIdx !== null;
+        btn.onclick = (e) => openPack(idx, e);
+        btn.className = `p-4 rounded-2xl border-2 flex flex-col items-center justify-center gap-2 transition shadow-sm ${
+          isOpened
+            ? 'bg-gray-100 border-gray-200 opacity-45 cursor-default'
+            : 'bg-gradient-to-b from-pastel-accent to-pastel-pink border-pastel-plum/20 text-white hover:-translate-y-1 cursor-pointer'
+        }`;
+        btn.innerHTML = `
+          <span class="text-3xl">${isOpened ? '📭' : '🎁'}</span>
+          <span class="font-display font-bold text-xs">Pacote ${idx + 1}</span>
+          <span class="text-[10px] opacity-90">${isOpened ? 'Aberto' : '5 cartas'}</span>
+        `;
+        grid.appendChild(btn);
+      });
     }
 
-    function spawnHeartBurst(x, y) {
-      const emojis = ['💖', '💗', '💕', '✨', '🌸'];
-      for (let i = 0; i < 8; i++) {
-        const el = document.createElement('div');
-        el.className = 'burst-heart';
-        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        el.style.left = x + 'px';
-        el.style.top = y + 'px';
-        const angle = (Math.PI * 2 * i) / 8;
-        const dist = 50 + Math.random() * 50;
-        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
-        el.style.setProperty('--dy', `${Math.sin(angle) * dist - 20}px`);
-        document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1100);
+    function openPack(idx, event) {
+      if (event) spawnHeartBurst(event.clientX, event.clientY);
+      activePackIdx = idx;
+      activeCardIdx = 0;
+      document.getElementById('pack-reveal-area').classList.remove('hidden');
+      showCurrentPackCard();
+      renderPacks();
+    }
+
+    function showCurrentPackCard() {
+      const cards = pokemonPacks[activePackIdx];
+      document.getElementById('pack-card-progress').textContent = `Pacote ${activePackIdx + 1} • Carta ${activeCardIdx + 1} de ${cards.length}`;
+      document.getElementById('pack-card-text').textContent = cards[activeCardIdx];
+      document.getElementById('btn-next-card').textContent =
+        activeCardIdx < cards.length - 1 ? 'Próxima carta →' : 'Finalizar pacote ✔';
+    }
+
+    function nextPackCard() {
+      const cards = pokemonPacks[activePackIdx];
+      if (activeCardIdx < cards.length - 1) {
+        activeCardIdx++;
+        showCurrentPackCard();
+      } else {
+        openedPacks.add(activePackIdx);
+        activePackIdx = null;
+        document.getElementById('pack-reveal-area').classList.add('hidden');
+        renderPacks();
       }
     }
 
-    window.addEventListener('resize', () => {
-      if (document.getElementById('tab-minigames').classList.contains('active')) {
-        resizeGameCanvas();
-        drawGame();
+    function resetPacks() {
+      openedPacks.clear();
+      activePackIdx = null;
+      activeCardIdx = 0;
+      document.getElementById('pack-reveal-area').classList.add('hidden');
+      renderPacks();
+    }
+    // ==================== SUB-ABAS DE MINI GAMES ====================
+    function switchGameTab(gtab) {
+      document.querySelectorAll('.game-subtab-content').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById('gtab-' + gtab);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.game-subtab-btn').forEach(btn => {
+        const active = btn.dataset.gtab === gtab;
+        btn.classList.toggle('bg-pastel-pink', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-pastel-plum', !active);
+      });
+
+      if (gtab === 'marretao') {
+        if (typeof resizeGameCanvas === 'function' && typeof drawGame === 'function') {
+          setTimeout(() => { resizeGameCanvas(); drawGame(); }, 50);
+        }
+      } else if (gtab === 'sudoku') {
+        if (typeof loadOrCreateSudoku === 'function') loadOrCreateSudoku();
+      } else if (gtab === 'sonic') {
+        if (typeof drawSonic === 'function') drawSonic();
+      }
+    }
+
+    globalThis.switchGameTab = switchGameTab;
+    window.switchGameTab = switchGameTab;
+
+    // ==================== SUDOKU (SAVE + ANTI-REPETIÇÃO) ====================
+    const SUDOKU_BANK = [
+      '530070000600195000098000060800060003400803001700020006060000280000419005000080079',
+      '534678912672195348198342567859761423426853791713924856961537284287419635345286179'
+    ];
+    let sudokuLevel = 'normal';
+    let sudokuSolution = [];
+    let sudokuPuzzle = [];
+    let sudokuBoard = [];
+    let sudokuSelected = null;
+
+    function selectSudokuLevel(lvl) {
+      sudokuLevel = lvl;
+      ['normal', 'medio', 'dificil'].forEach(l => {
+        const b = document.getElementById('sdk-lvl-' + l);
+        if (!b) return;
+        b.classList.toggle('bg-pastel-pink', l === lvl);
+        b.classList.toggle('text-white', l === lvl);
+        b.classList.toggle('bg-white', l !== lvl);
+        b.classList.toggle('text-pastel-plum', l !== lvl);
+      });
+      loadOrCreateSudoku();
+    }
+
+    function generatePermutedSudoku(lastSig) {
+      const base = SUDOKU_BANK[1].split('').map(Number);
+      const sol = [];
+      for (let r = 0; r < 9; r++) sol.push(base.slice(r * 9, r * 9 + 9));
+
+      let attempts = 0;
+      let candidate;
+      do {
+        const map = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+        for (let i = 9; i > 1; i--) {
+          const j = 1 + Math.floor(Math.random() * i);
+          [map[i], map[j]] = [map[j], map[i]];
+        }
+        candidate = sol.map(row => row.map(v => map[v]));
+        attempts++;
+      } while (JSON.stringify(candidate) === lastSig && attempts < 10);
+
+      const holes = sudokuLevel === 'normal' ? 32 : sudokuLevel === 'medio' ? 44 : 52;
+      const puz = candidate.map(r => r.slice());
+      let removed = 0;
+      while (removed < holes) {
+        const r = Math.floor(Math.random() * 9);
+        const c = Math.floor(Math.random() * 9);
+        if (puz[r][c] !== 0) {
+          puz[r][c] = 0;
+          removed++;
+        }
+      }
+      return { solution: candidate, puzzle: puz };
+    }
+
+    function saveSudokuState() {
+      localStorage.setItem('manu_sudoku_state_' + sudokuLevel, JSON.stringify({
+        solution: sudokuSolution,
+        puzzle: sudokuPuzzle,
+        board: sudokuBoard
+      }));
+    }
+
+    function loadOrCreateSudoku() {
+      const saved = localStorage.getItem('manu_sudoku_state_' + sudokuLevel);
+      if (saved) {
+        try {
+          const data = JSON.parse(saved);
+          sudokuSolution = data.solution;
+          sudokuPuzzle = data.puzzle;
+          sudokuBoard = data.board;
+        } catch {
+          newSudokuGame(false);
+          return;
+        }
+      } else {
+        newSudokuGame(false);
+        return;
+      }
+      const statusEl = document.getElementById('sudoku-status');
+      if (statusEl) statusEl.textContent = '';
+      renderSudokuBoard();
+    }
+
+    function newSudokuGame(forceNew) {
+      const lastSig = localStorage.getItem('manu_sudoku_last_' + sudokuLevel) || '';
+      const gen = generatePermutedSudoku(forceNew ? JSON.stringify(sudokuSolution) : lastSig);
+      sudokuSolution = gen.solution;
+      sudokuPuzzle = gen.puzzle;
+      sudokuBoard = gen.puzzle.map(r => r.slice());
+      localStorage.setItem('manu_sudoku_last_' + sudokuLevel, JSON.stringify(sudokuSolution));
+      saveSudokuState();
+      const statusEl = document.getElementById('sudoku-status');
+      if (statusEl) statusEl.textContent = 'Novo jogo gerado! ✨';
+      renderSudokuBoard();
+    }
+
+    function renderSudokuBoard() {
+      const container = document.getElementById('sudoku-board');
+      if (!container) return;
+      container.innerHTML = '';
+      for (let r = 0; r < 9; r++) {
+        for (let c = 0; c < 9; c++) {
+          const val = sudokuBoard[r][c];
+          const fixed = sudokuPuzzle[r][c] !== 0;
+          const selected = sudokuSelected && sudokuSelected.r === r && sudokuSelected.c === c;
+          const cell = document.createElement('button');
+          cell.onclick = () => { sudokuSelected = { r, c }; renderSudokuBoard(); };
+          const bRight = (c === 2 || c === 5) ? 'border-r-2 border-r-pastel-plum' : 'border-r border-r-pastel-baby';
+          const bBottom = (r === 2 || r === 5) ? 'border-b-2 border-b-pastel-plum' : 'border-b border-b-pastel-baby';
+          const wrong = !fixed && val !== 0 && val !== sudokuSolution[r][c];
+          cell.className = `aspect-square flex items-center justify-center text-sm sm:text-base font-display ${bRight} ${bBottom} ${
+            selected ? 'bg-pastel-baby' : fixed ? 'bg-pastel-bg font-bold text-pastel-plum' : 'bg-white text-pastel-pink font-semibold'
+          } ${wrong ? 'text-red-500 bg-red-50' : ''}`;
+          cell.textContent = val === 0 ? '' : val;
+          container.appendChild(cell);
+        }
+      }
+    }
+
+    function inputSudokuNum(n) {
+      if (!sudokuSelected) return;
+      const { r, c } = sudokuSelected;
+      if (sudokuPuzzle[r][c] !== 0) return;
+      sudokuBoard[r][c] = n;
+      saveSudokuState();
+      renderSudokuBoard();
+
+      const won = sudokuBoard.every((row, ri) => row.every((v, ci) => v === sudokuSolution[ri][ci]));
+      if (won) {
+        const statusEl = document.getElementById('sudoku-status');
+        if (statusEl) statusEl.textContent = 'Parabéns, Manu! Você completou! Gerando um novo diferente... 🎉';
+        localStorage.removeItem('manu_sudoku_state_' + sudokuLevel);
+        setTimeout(() => newSudokuGame(true), 2200);
+      }
+    }
+
+    // ==================== SONIC PIXEL RUNNER ====================
+    const sonicCanvas = document.getElementById('sonicCanvas');
+    const sCtx = sonicCanvas ? sonicCanvas.getContext('2d') : null;
+    let sonicLevel = 'normal';
+    let sonicRunning = false;
+    let sonicY = 176, sonicVy = 0, sonicOnGround = true;
+    let sonicRings = 0, sonicScore = 0;
+    let sonicObstacles = [];
+    let sonicRingItems = [];
+    let sonicTimer = 0;
+
+    function setSonicLevel(lvl) {
+      sonicLevel = lvl;
+      ['normal', 'medio', 'dificil'].forEach(l => {
+        const b = document.getElementById('snc-lvl-' + l);
+        if (!b) return;
+        b.classList.toggle('bg-blue-500', l === lvl);
+        b.classList.toggle('text-white', l === lvl);
+        b.classList.toggle('bg-white', l !== lvl);
+        b.classList.toggle('text-pastel-plum', l !== lvl);
+      });
+      startSonicGame();
+    }
+
+    function getSonicSpeed() {
+      return sonicLevel === 'normal' ? 4.2 : sonicLevel === 'medio' ? 5.8 : 7.4;
+    }
+
+    function startSonicGame() {
+      sonicRunning = true;
+      sonicY = 176; sonicVy = 0; sonicOnGround = true;
+      sonicRings = 0; sonicScore = 0;
+      sonicObstacles = []; sonicRingItems = [];
+      sonicTimer = 0;
+      document.getElementById('sonic-rings').textContent = '0';
+      document.getElementById('sonic-score').textContent = '0';
+      document.getElementById('sonic-overlay').classList.add('hidden');
+    }
+
+    function sonicJump() {
+      if (!sonicRunning) { startSonicGame(); return; }
+      if (sonicOnGround) {
+        sonicVy = -11.5;
+        sonicOnGround = false;
+      }
+    }
+
+    window.addEventListener('keydown', (e) => {
+      const sonicTab = document.getElementById('gtab-sonic');
+      if (e.code === 'Space' && sonicTab && !sonicTab.classList.contains('hidden')) {
+        e.preventDefault();
+        sonicJump();
       }
     });
 
+    function updateSonic() {
+      if (!sonicRunning) return;
+      const spd = getSonicSpeed();
+      sonicTimer++;
+      sonicScore += 1;
+      document.getElementById('sonic-score').textContent = Math.floor(sonicScore / 5);
+
+      sonicVy += 0.65;
+      sonicY += sonicVy;
+      if (sonicY >= 176) { sonicY = 176; sonicVy = 0; sonicOnGround = true; }
+
+      if (sonicTimer % Math.max(45, Math.floor(95 - spd * 6)) === 0) {
+        sonicObstacles.push({ x: 540, w: 22, h: 28 });
+      }
+      if (sonicTimer % 55 === 0) {
+        sonicRingItems.push({ x: 540, y: Math.random() > 0.5 ? 125 : 165, got: false });
+      }
+
+      sonicObstacles.forEach(o => {
+        o.x -= spd;
+        if (o.x < 94 && o.x + o.w > 66 && sonicY + 30 > 206 - o.h) {
+          sonicRunning = false;
+          document.getElementById('sonic-overlay').classList.remove('hidden');
+        }
+      });
+      sonicObstacles = sonicObstacles.filter(o => o.x > -30);
+
+      sonicRingItems.forEach(r => {
+        r.x -= spd;
+        if (!r.got && Math.hypot((r.x + 8) - 80, (r.y + 8) - (sonicY + 15)) < 26) {
+          r.got = true;
+          sonicRings++;
+          document.getElementById('sonic-rings').textContent = sonicRings;
+        }
+      });
+      sonicRingItems = sonicRingItems.filter(r => r.x > -20 && !r.got);
+    }
+
+    function drawSonic() {
+      if (!sCtx) return;
+      sCtx.fillStyle = '#7dd3fc';
+      sCtx.fillRect(0, 0, 520, 240);
+      sCtx.fillStyle = '#22c55e';
+      sCtx.fillRect(0, 204, 520, 10);
+      sCtx.fillStyle = '#92400e';
+      sCtx.fillRect(0, 214, 520, 26);
+
+      const sx = 64, sy = sonicY;
+      sCtx.fillStyle = '#1d4ed8';
+      sCtx.fillRect(sx, sy, 28, 22);
+      sCtx.fillRect(sx - 6, sy + 4, 8, 8);
+      sCtx.fillStyle = '#fed7aa';
+      sCtx.fillRect(sx + 14, sy + 8, 12, 10);
+      sCtx.fillStyle = '#ef4444';
+      sCtx.fillRect(sx + 2, sy + 22, 10, 8);
+      sCtx.fillRect(sx + 14, sy + 22, 10, 8);
+
+      sCtx.fillStyle = '#facc15';
+      sonicRingItems.forEach(r => {
+        sCtx.beginPath();
+        sCtx.arc(r.x + 8, r.y + 8, 8, 0, Math.PI * 2);
+        sCtx.fill();
+        sCtx.strokeStyle = '#ca8a04';
+        sCtx.stroke();
+      });
+
+      sCtx.fillStyle = '#334155';
+      sonicObstacles.forEach(o => {
+        sCtx.beginPath();
+        sCtx.moveTo(o.x, 206);
+        sCtx.lineTo(o.x + o.w / 2, 206 - o.h);
+        sCtx.lineTo(o.x + o.w, 206);
+        sCtx.closePath();
+        sCtx.fill();
+      });
+    }
+
+    function sonicLoop() {
+      updateSonic();
+      drawSonic();
+      requestAnimationFrame(sonicLoop);
+    }
+
+    window.selectSudokuLevel = selectSudokuLevel;
+    window.inputSudokuNum = inputSudokuNum;
+    window.newSudokuGame = newSudokuGame;
+    window.setSonicLevel = setSonicLevel;
+    window.startSonicGame = startSonicGame;
+    window.sonicJump = sonicJump;
+
     window.onload = function () {
-      initGameState();
-      resizeGameCanvas();
-      loadTrack(false);
-      requestAnimationFrame(gameLoop);
+      if (typeof initGameState === 'function') initGameState();
+      if (typeof resizeGameCanvas === 'function') resizeGameCanvas();
+      if (typeof loadTrack === 'function') loadTrack(false);
+      if (typeof renderPacks === 'function') renderPacks();
+      loadOrCreateSudoku();
+      if (typeof gameLoop === 'function') requestAnimationFrame(gameLoop);
+      requestAnimationFrame(sonicLoop);
     };
   </script>
 </body>
