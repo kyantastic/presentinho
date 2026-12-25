@@ -434,7 +434,7 @@
         </div>
 
         <div class="inline-block bg-pastel-soft px-4 py-1.5 rounded-full text-xs font-bold text-pastel-plum mb-6 border border-pastel-baby">
-          <span id="packs-counter">5</span> pacotinho(s) restante(s)
+          <span id="packs-counter">5</span> PACOTE(S) SAINDO DO FORNO!!
         </div>
 
         <div id="packs-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6"></div>
@@ -442,10 +442,10 @@
         <div id="pack-reveal-area" class="hidden bg-pastel-bg border-2 border-pastel-accent rounded-3xl p-5 sm:p-6 mb-6 shadow-inner">
           <div class="flex items-center justify-between mb-3">
             <p id="pack-card-progress" class="text-xs font-bold text-pastel-pink uppercase tracking-wider">Pacote 1 • Restam 5</p>
-            <button type="button" onclick="closePackPreview()" class="text-xs font-semibold text-pastel-muted hover:text-pastel-plum underline">Voltar aos pacotes</button>
+            <button type="button" onclick="closePackPreview()" class="text-xs font-semibold text-pastel-muted hover:text-pastel-plum underline">PACOTES</button>
           </div>
           <div id="pokemon-card-stack" class="relative h-[230px] sm:h-[250px] max-w-[300px] mx-auto mb-3 select-none"></div>
-          <p class="text-xs text-pastel-muted">Toque ou clique na cartinha do topo para jogar ela para o lado!</p>
+          <p class="text-xs text-pastel-muted">Clique na cartinha!</p>
         </div>
 
         <div id="packs-empty-area" class="hidden bg-pastel-soft border-2 border-pastel-baby rounded-3xl p-6 sm:p-8">
@@ -454,10 +454,10 @@
             <span class="text-6xl hidden">🥺</span>
           </div>
           <p class="font-display text-lg sm:text-xl font-bold text-pastel-plum leading-relaxed mb-4">
-            "acabou o dinheiro... e os meus pacotes... mas eu te amo muito, bebê!"
+            "Acabou o dinheiro... e os meus pacotes... mas eu te amo muito, bebê!"
           </p>
           <button type="button" onclick="resetPacks()" class="text-xs font-display font-semibold bg-white text-pastel-plum border border-pastel-baby px-5 py-2.5 rounded-full hover:bg-pastel-bg transition">
-            Abrir os pacotinhos de novo ↻
+            ↻
           </button>
         </div>
       </div>
@@ -568,22 +568,22 @@
 
     const lettersData = [
       {
-        title: "Carta #01 • Feliz Aniversário!",
+        title: "Antes de tudo...",
         emoji: "💖",
         imgSrc: "https://placehold.co/600x400/FFD1DC/4A2C38?text=Carta+1+(Substitua+por+img/carta1.png)",
-        text: "Feliz aniversário, Manu! Que esse novo ciclo seja bem mais leve, cheio de paz, saúde e motivos pra sorrir. Eu sou muito grato por ter você na minha vida."
+        text: "..."
       },
       {
-        title: "Carta #02 • Quando a saudade apertar",
-        emoji: "🌙",
+        title: "Nós",
+        emoji: "💭",
         imgSrc: "https://placehold.co/600x400/FFE4EC/4A2C38?text=Carta+2+(Substitua+por+img/carta2.png)",
-        text: "Mesmo com a distância e a correria dos nossos dias, nunca esquece que eu tô torcendo por você e que o nosso carinho não diminui por nada."
+        text: "..."
       },
       {
-        title: "Carta #03 • O quanto você é incrível",
-        emoji: "🌸",
+        title: "Quando bate a Saudade",
+        emoji: "🌇",
         imgSrc: "https://placehold.co/600x400/FFF0F5/4A2C38?text=Carta+3+(Substitua+por+img/carta3.png)",
-        text: "Eu admiro muito a sua força mesmo nos dias difíceis. Você merece todas as coisas boas desse mundo, sem pressa e do jeitinho mais bonito."
+        text: "..."
       }
     ];
 
@@ -1036,11 +1036,11 @@
 
     // ==================== PACOTINHOS POKÉMON ====================
     const pokemonPacks = [
-      ["Seu jeito único de ver as coisas e de falar sobre o que sente.", "A paciência e o carinho que você tem nas nossas conversas.", "Sua força enorme, mesmo nos dias que parecem mais difíceis.", "O quanto você me faz querer ser uma pessoa melhor.", "O seu gosto musical e as coisas que você gosta de compartilhar."],
-      ["A sensação boa de esperar o fim da noite só pra falar com você.", "Como você consegue me acalmar só por estar ali.", "A sua sinceridade, mesmo quando o assunto é complicado.", "O carinho que você demonstra nos pequenos detalhes.", "Como eu me sinto eu mesmo quando tô conversando com você."],
-      ["O seu sorriso (mesmo quando eu só consigo imaginar).", "O jeito que você se importa com as pessoas que ama.", "As risadas que a gente dá das mesmas bobagens.", "O fato de você tornar qualquer dia chato muito mais leve.", "Como você me faz sentir especial todos os dias."],
-      ["A sua inteligência e criatividade em tudo que você faz.", "A forma como você me apoia e torce por mim.", "As nossas conversas aleatórias que viram as melhores memórias.", "O seu jeitinho fofo quando fica animada com alguma coisa.", "Como eu amo ouvir você falando sobre o seu dia."],
-      ["Você ser a minha pessoa favorita no mundo inteiro.", "A nossa conexão que não diminui com nada.", "Todos os planos que eu ainda quero realizar com você.", "O simples fato de você existir do jeitinho que você é.", "Porque eu te amo muito, bebê! 💖"]
+      ["A forma como você me deixa.", "A paciência que você consegue ter comigo, apesar de eu ser como sou.", "Em como você é corajosa, mesmo nos dias que parecem mais difíceis.", "O quanto você me faz querer ser uma pessoa melhor.", "O seu gosto musical."],
+      ["A sensação confortável de falar com você.", "Como você consegue me acalmar e ao mesmo me deixar como um turbilhão.", "A sua sinceridade.", "O carinho que você demonstra até em pequenas coisas.", "Como eu fico pensando em você mesmo quando não estamos juntos."],
+      ["O seu sorriso, principalmente suas covinhas.", "O jeito que você se importa com as pessoas que ama, mesmo quando elas não valem a pena.", "As risadas que você dá das minhas idiotices", "O fato de você tornar qualquer dia chato MUITO mais legal.", "Como você me faz sentir especial."],
+      ["A sua inteligência e criatividade em tudo que você faz.", "A forma como você me apoia e torce por mim mesmo se for algo bobo.", "Todas as vezes em que jogamos.", "O seu jeitinho fofo quando fica animada com alguma coisa ou quando tá manhosa.", "Como eu amo ouvir você falando sobre o seu dia."],
+      ["Em como você consegue me deixar sem graça.", "A nossa conexão extrema(somos os aliens).", "Todos os planos que eu ainda quero realizar com você.", "O simples fato de você existir do jeitinho que você é.", "Porque eu te amo muito, cariño."]
     ];
 
     let openedPacks = new Set(), activePackIdx = null, remainingPackCards = [], isSwipingCard = false;
@@ -1106,7 +1106,7 @@
       if (!stack || !progress || activePackIdx === null) return;
 
       const total = pokemonPacks[activePackIdx].length;
-      progress.textContent = `Pacote ${activePackIdx + 1} • ${remainingPackCards.length} de ${total} carta(s) na pilha`;
+      progress.textContent = `Pacote ${activePackIdx + 1} • ${remainingPackCards.length} de ${total} cartinha(s)!`;
       stack.innerHTML = '';
 
       if (remainingPackCards.length === 0) {
@@ -1126,7 +1126,7 @@
         cardEl.style.transform = `translateY(${depth * 6}px) translateX(${(i % 2 === 0 ? 1 : -1) * depth * 3}px) scale(${1 - depth * 0.035}) rotate(${rot}deg)`;
         cardEl.style.zIndex = String(40 - i);
         cardEl.innerHTML = `
-          <div class="flex items-center justify-between text-[11px] font-bold text-pastel-pink uppercase tracking-wider"><span>★ Carta #${cardData.number}</span><span>PKMN • LOVE</span></div>
+          <div class="flex items-center justify-between text-[11px] font-bold text-pastel-pink uppercase tracking-wider"><span>★ ${cardData.number}</span><span>POKELOVE</span></div>
           <div class="my-auto py-3"><div class="text-3xl mb-2">💖</div><p class="font-display text-base sm:text-lg font-semibold text-pastel-plum leading-snug">${cardData.text}</p></div>
           <div class="text-[10px] text-pastel-muted font-semibold">${isTop ? 'Clique para deslizar →' : ''}</div>
         `;
