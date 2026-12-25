@@ -207,54 +207,38 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-          <!-- Carta 1 -->
           <button onclick="openLetterModal(0)" class="envelope-card text-left bg-pastel-bg border-2 border-pastel-baby rounded-2xl p-5 flex flex-col items-center justify-center gap-3 shadow-sm cursor-pointer">
-            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl shadow-inner border border-pastel-baby">
-              💌
-            </div>
+            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl shadow-inner border border-pastel-baby">💌</div>
             <div class="text-center">
               <h3 class="font-display font-semibold text-lg text-pastel-plum">Carta</h3>
               <p class="text-xs text-pastel-muted mt-0.5">...</p>
             </div>
-            <span class="mt-1 inline-block text-xs font-bold text-white bg-pastel-accent px-4 py-1 rounded-full">
-              LER
-            </span>
+            <span class="mt-1 inline-block text-xs font-bold text-white bg-pastel-accent px-4 py-1 rounded-full">LER</span>
           </button>
 
-          <!-- Carta 2 -->
           <button onclick="openLetterModal(1)" class="envelope-card text-left bg-pastel-bg border-2 border-pastel-baby rounded-2xl p-5 flex flex-col items-center justify-center gap-3 shadow-sm cursor-pointer">
-            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl shadow-inner border border-pastel-baby">
-              💌
-            </div>
+            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl shadow-inner border border-pastel-baby">💌</div>
             <div class="text-center">
               <h3 class="font-display font-semibold text-lg text-pastel-plum">Carta</h3>
               <p class="text-xs text-pastel-muted mt-0.5">...</p>
             </div>
-            <span class="mt-1 inline-block text-xs font-bold text-white bg-pastel-accent px-4 py-1 rounded-full">
-              LER
-            </span>
+            <span class="mt-1 inline-block text-xs font-bold text-white bg-pastel-accent px-4 py-1 rounded-full">LER</span>
           </button>
 
-          <!-- Carta 3 -->
           <button onclick="openLetterModal(2)" class="envelope-card text-left bg-pastel-bg border-2 border-pastel-baby rounded-2xl p-5 flex flex-col items-center justify-center gap-3 shadow-sm cursor-pointer">
-            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl shadow-inner border border-pastel-baby">
-              💌
-            </div>
+            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl shadow-inner border border-pastel-baby">💌</div>
             <div class="text-center">
               <h3 class="font-display font-semibold text-lg text-pastel-plum">Carta</h3>
               <p class="text-xs text-pastel-muted mt-0.5">...</p>
             </div>
-            <span class="mt-1 inline-block text-xs font-bold text-white bg-pastel-accent px-4 py-1 rounded-full">
-              LER
-            </span>
+            <span class="mt-1 inline-block text-xs font-bold text-white bg-pastel-accent px-4 py-1 rounded-full">LER</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ABA 2: MINI GAMES (MARRETÃO, SUDOKU & SONIC) ==================== -->
+    <!-- ==================== ABA 2: MINI GAMES ==================== -->
     <section id="tab-minigames" class="tab-content">
-      <!-- Sub-navegação dos Jogos -->
       <div class="flex flex-wrap justify-center gap-2 mb-5">
         <button onclick="switchGameTab('marretao')" data-gtab="marretao" class="game-subtab-btn active font-display font-semibold text-xs sm:text-sm px-4 py-2 rounded-full bg-pastel-pink text-white shadow transition">
           MARRETÃO
@@ -276,16 +260,11 @@
               <p class="text-xs text-pastel-muted">Hackeie os 3 PCs nas salas e fuja do MARRETÃO D:</p>
             </div>
             <div class="flex items-center gap-2">
-              <span id="pc-counter" class="font-pixel text-xs bg-pastel-plum text-white px-3 py-2 rounded-xl shadow">
-                PC: 0/3
-              </span>
-              <button onclick="resetGame()" class="text-xs font-display font-semibold bg-pastel-soft hover:bg-pastel-baby text-pastel-plum px-3 py-2 rounded-xl transition">
-                DE NOVO!
-              </button>
+              <span id="pc-counter" class="font-pixel text-xs bg-pastel-plum text-white px-3 py-2 rounded-xl shadow">PC: 0/3</span>
+              <button onclick="resetGame()" class="text-xs font-display font-semibold bg-pastel-soft hover:bg-pastel-baby text-pastel-plum px-3 py-2 rounded-xl transition">DE NOVO!</button>
             </div>
           </div>
 
-          <!-- Área do Canvas com vinheta de perigo e overlays -->
           <div class="relative w-full max-w-[520px] mx-auto bg-black rounded-xl overflow-hidden shadow-2xl border-4 border-pastel-plum aspect-square">
             <canvas id="gameCanvas" class="w-full h-full block"></canvas>
             <div id="danger-vignette"></div>
@@ -294,18 +273,14 @@
               <div class="text-4xl mb-3">💥</div>
               <h3 class="font-pixel text-white text-sm sm:text-base mb-2 leading-relaxed">Você foi pega!</h3>
               <p class="text-pastel-baby text-xs mb-6">Tenta de novo, amor. Eu sei que você consegue escapar..</p>
-              <button onclick="resetGame()" class="font-pixel text-xs bg-pastel-pink hover:bg-pastel-accent text-white px-5 py-3 rounded-xl shadow-lg transition transform active:scale-95">
-                DE NOVO!
-              </button>
+              <button onclick="resetGame()" class="font-pixel text-xs bg-pastel-pink hover:bg-pastel-accent text-white px-5 py-3 rounded-xl shadow-lg transition transform active:scale-95">DE NOVO!</button>
             </div>
 
             <div id="victory-overlay" class="hidden absolute inset-0 bg-pastel-plum/90 flex flex-col items-center justify-center p-6 text-center z-20">
               <div class="text-4xl mb-3">🎉</div>
               <h3 class="font-pixel text-pastel-baby text-sm sm:text-base mb-3 leading-relaxed">Você escapou!</h3>
               <p class="text-white text-sm font-display mb-6">UHUL, PARABÉNS AMOOORR!!</p>
-              <button onclick="resetGame()" class="font-pixel text-xs bg-white text-pastel-plum hover:bg-pastel-soft px-5 py-3 rounded-xl shadow-lg transition transform active:scale-95">
-                DE NOVO!
-              </button>
+              <button onclick="resetGame()" class="font-pixel text-xs bg-white text-pastel-plum hover:bg-pastel-soft px-5 py-3 rounded-xl shadow-lg transition transform active:scale-95">DE NOVO!</button>
             </div>
           </div>
 
@@ -391,20 +366,16 @@
           </div>
 
           <div class="mt-4 flex justify-center gap-3">
-            <button onclick="sonicJump()" class="font-pixel text-xs bg-blue-500 hover:bg-blue-600 text-white px-7 py-4 rounded-2xl shadow-lg active:scale-95 transition">
-              PULAR
-            </button>
-            <button onclick="startSonicGame()" class="font-display font-bold text-xs bg-pastel-soft text-pastel-plum px-5 py-4 rounded-2xl shadow hover:bg-pastel-baby transition">
-              Iniciar / Reiniciar
-            </button>
+            <button onclick="sonicJump()" class="font-pixel text-xs bg-blue-500 hover:bg-blue-600 text-white px-7 py-4 rounded-2xl shadow-lg active:scale-95 transition">PULAR</button>
+            <button onclick="startSonicGame()" class="font-display font-bold text-xs bg-pastel-soft text-pastel-plum px-5 py-4 rounded-2xl shadow hover:bg-pastel-baby transition">Iniciar / Reiniciar</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== ABA 3: PLAYLIST (MP4/MP3 PLAYER) ==================== -->
-      <section id="tab-playlist" class="tab-content">
-    <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-lg border border-pastel-baby/60 max-w-2xl mx-auto">
+    <!-- ==================== ABA 3: PLAYLIST ==================== -->
+    <section id="tab-playlist" class="tab-content">
+      <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-lg border border-pastel-baby/60 max-w-2xl mx-auto">
         <div class="text-center mb-6">
           <h2 class="font-display text-2xl font-bold text-pastel-plum">SPOTIFY COMUNISTA</h2>
           <p class="text-sm text-pastel-muted mt-1">Aqui o premium é grátis, até porque eu NUNCA irei me render!</p>
@@ -412,7 +383,6 @@
 
         <div id="mp4-player" class="bg-pastel-bg border-4 border-pastel-baby rounded-3xl p-5 shadow-inner mb-6">
           <div class="bg-pastel-plum rounded-2xl p-6 text-center text-white relative overflow-hidden mb-5 min-h-[180px] flex flex-col items-center justify-center">
-            <!-- Capa do álbum (com fallback para emoji se a imagem não carregar) -->
             <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-white/10 border-2 border-white/20 shadow-lg mb-3 flex items-center justify-center">
               <img id="player-cover-img" src="" alt="Capa da música" class="w-full h-full object-cover hidden" />
               <div class="text-5xl" id="player-cover-emoji">💿</div>
@@ -421,16 +391,10 @@
             <p id="player-artist" class="text-pastel-baby text-xs mt-0.5">Artista</p>
 
             <div class="flex items-end justify-center gap-1.5 h-12 mt-4">
-              <div class="eq-bar"></div>
-              <div class="eq-bar"></div>
-              <div class="eq-bar"></div>
-              <div class="eq-bar"></div>
-              <div class="eq-bar"></div>
+              <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
             </div>
 
-            <span id="player-mode-badge" class="hidden absolute top-3 right-3 text-[10px] bg-white/15 px-2 py-0.5 rounded-full">
-              Tocando...
-            </span>
+            <span id="player-mode-badge" class="hidden absolute top-3 right-3 text-[10px] bg-white/15 px-2 py-0.5 rounded-full">Tocando...</span>
           </div>
 
           <div class="bg-white rounded-xl p-3.5 mb-4 border border-pastel-baby/70 text-center">
@@ -449,15 +413,9 @@
           </div>
 
           <div class="flex items-center justify-center gap-5">
-            <button onclick="prevTrack()" aria-label="Música anterior" class="w-12 h-12 rounded-full bg-white border-2 border-pastel-baby text-pastel-plum hover:bg-pastel-soft flex items-center justify-center shadow transition active:scale-95 text-lg">
-              ⏮
-            </button>
-            <button onclick="togglePlay()" id="btn-play-pause" aria-label="Tocar ou pausar" class="w-16 h-16 rounded-full bg-pastel-pink text-white hover:bg-pastel-accent flex items-center justify-center shadow-lg transition active:scale-95 text-2xl">
-              ▶
-            </button>
-            <button onclick="nextTrack()" aria-label="Próxima música" class="w-12 h-12 rounded-full bg-white border-2 border-pastel-baby text-pastel-plum hover:bg-pastel-soft flex items-center justify-center shadow transition active:scale-95 text-lg">
-              ⏭
-            </button>
+            <button onclick="prevTrack()" aria-label="Música anterior" class="w-12 h-12 rounded-full bg-white border-2 border-pastel-baby text-pastel-plum hover:bg-pastel-soft flex items-center justify-center shadow transition active:scale-95 text-lg">⏮</button>
+            <button onclick="togglePlay()" id="btn-play-pause" aria-label="Tocar ou pausar" class="w-16 h-16 rounded-full bg-pastel-pink text-white hover:bg-pastel-accent flex items-center justify-center shadow-lg transition active:scale-95 text-2xl">▶</button>
+            <button onclick="nextTrack()" aria-label="Próxima música" class="w-12 h-12 rounded-full bg-white border-2 border-pastel-baby text-pastel-plum hover:bg-pastel-soft flex items-center justify-center shadow transition active:scale-95 text-lg">⏭</button>
           </div>
 
           <audio id="audio-element" preload="metadata"></audio>
@@ -466,6 +424,8 @@
         <div class="space-y-2.5" id="playlist-list"></div>
       </div>
     </section>
+
+    <!-- ==================== ABA 4: PACOTINHOS POKÉMON ==================== -->
     <section id="tab-mural" class="tab-content">
       <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-10 shadow-lg border border-pastel-baby/60 text-center max-w-2xl mx-auto">
         <div class="mb-5">
@@ -477,29 +437,19 @@
           <span id="packs-counter">5</span> pacotinho(s) restante(s)
         </div>
 
-        <!-- Grade dos 5 Pacotinhos (todos usando o mesmo desenho img/pacote.png) -->
         <div id="packs-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6"></div>
 
-        <!-- Pilha de cartinhas empilhadas do pacote aberto -->
         <div id="pack-reveal-area" class="hidden bg-pastel-bg border-2 border-pastel-accent rounded-3xl p-5 sm:p-6 mb-6 shadow-inner">
           <div class="flex items-center justify-between mb-3">
             <p id="pack-card-progress" class="text-xs font-bold text-pastel-pink uppercase tracking-wider">Pacote 1 • Restam 5</p>
-            <button type="button" onclick="closePackPreview()" class="text-xs font-semibold text-pastel-muted hover:text-pastel-plum underline">
-              Voltar aos pacotes
-            </button>
+            <button type="button" onclick="closePackPreview()" class="text-xs font-semibold text-pastel-muted hover:text-pastel-plum underline">Voltar aos pacotes</button>
           </div>
-
           <div id="pokemon-card-stack" class="relative h-[230px] sm:h-[250px] max-w-[300px] mx-auto mb-3 select-none"></div>
-
-          <p class="text-xs text-pastel-muted">
-            Toque ou clique na cartinha do topo para jogar ela para o lado!
-          </p>
+          <p class="text-xs text-pastel-muted">Toque ou clique na cartinha do topo para jogar ela para o lado!</p>
         </div>
 
-        <!-- Final: acabou o dinheiro e os pacotes -->
         <div id="packs-empty-area" class="hidden bg-pastel-soft border-2 border-pastel-baby rounded-3xl p-6 sm:p-8">
           <div class="w-36 h-36 mx-auto mb-4 rounded-2xl overflow-hidden border-2 border-pastel-baby bg-white flex items-center justify-center shadow">
-            <!-- Coloque o seu desenho em img/kyan-triste.png -->
             <img src="img/kyan-triste.png" alt="Kyan tristinho" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
             <span class="text-6xl hidden">🥺</span>
           </div>
@@ -512,62 +462,43 @@
         </div>
       </div>
     </section>
+  </div>
 
   <!-- Rodapé discreto -->
   <footer class="relative z-10 text-center text-xs text-pastel-muted mt-10 px-4">
     Espero que tenha gostado, meu amor...
   </footer>
 
-  <!-- Navegação Mobile (Bottom Bar) -->
+  <!-- Navegação Mobile -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-pastel-baby px-2 py-2 flex justify-around items-center z-40 shadow-[0_-4px_20px_rgba(255,105,180,0.12)]">
-    <button onclick="switchTab('cartinhas')" data-tab="cartinhas" class="nav-btn active flex flex-col items-center px-3 py-1.5 rounded-xl text-[11px] font-display font-medium text-pastel-plum transition-all">
-      <span class="text-lg">💌</span>
-      <span>CARTINHAS</span>
-    </button>
-    <button onclick="switchTab('minigames')" data-tab="minigames" class="nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl text-[11px] font-display font-medium text-pastel-plum transition-all">
-      <span class="text-lg">🎮</span>
-      <span>JOGUINHOS</span>
-    </button>
-    <button onclick="switchTab('playlist')" data-tab="playlist" class="nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl text-[11px] font-display font-medium text-pastel-plum transition-all">
-      <span class="text-lg">🎵</span>
-      <span>PLAYLIST</span>
-    </button>
-    <button onclick="switchTab('mural')" data-tab="mural" class="nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl text-[11px] font-display font-medium text-pastel-plum transition-all">
-      <span class="text-lg">✨</span>
-      <span>???</span>
-    </button>
+    <button onclick="switchTab('cartinhas')" data-tab="cartinhas" class="nav-btn active flex flex-col items-center px-3 py-1.5 rounded-xl text-[11px] font-display font-medium text-pastel-plum transition-all"><span class="text-lg">💌</span><span>CARTINHAS</span></button>
+    <button onclick="switchTab('minigames')" data-tab="minigames" class="nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl text-[11px] font-display font-medium text-pastel-plum transition-all"><span class="text-lg">🎮</span><span>JOGUINHOS</span></button>
+    <button onclick="switchTab('playlist')" data-tab="playlist" class="nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl text-[11px] font-display font-medium text-pastel-plum transition-all"><span class="text-lg">🎵</span><span>PLAYLIST</span></button>
+    <button onclick="switchTab('mural')" data-tab="mural" class="nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl text-[11px] font-display font-medium text-pastel-plum transition-all"><span class="text-lg">✨</span><span>???</span></button>
   </nav>
 
-  <!-- ==================== MODAL DE CARTINHAS ==================== -->
+  <!-- Modal de Cartinhas -->
   <div id="letter-modal" class="hidden fixed inset-0 bg-pastel-plum/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" onclick="closeLetterModal(event)">
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border-4 border-pastel-baby relative animate-[fadeSlideIn_0.25s_ease-out]" onclick="event.stopPropagation()">
-      <button onclick="closeLetterModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pastel-soft text-pastel-plum font-bold flex items-center justify-center hover:bg-pastel-baby transition">
-        ✕
-      </button>
-
+      <button onclick="closeLetterModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pastel-soft text-pastel-plum font-bold flex items-center justify-center hover:bg-pastel-baby transition">✕</button>
       <div class="text-center mb-4">
         <span id="modal-emoji" class="text-4xl">💌</span>
         <h3 id="modal-title" class="font-display text-2xl font-bold text-pastel-plum mt-2">Título da Carta</h3>
       </div>
-
       <div class="rounded-2xl overflow-hidden border-2 border-pastel-baby bg-pastel-bg mb-4">
         <img id="modal-img" src="" alt="Imagem da cartinha" class="w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x400/FFE4EC/4A2C38?text=Sua+Cartinha+do+Canva+Aqui'" />
       </div>
-
       <p id="modal-text" class="text-sm sm:text-base text-pastel-plum leading-relaxed text-center font-medium"></p>
-
       <div class="mt-6 text-center">
-        <button onclick="closeLetterModal()" class="font-display font-semibold text-sm bg-pastel-accent hover:bg-pastel-pink text-white px-6 py-2.5 rounded-full transition">
-          Fechar cartinha
-        </button>
+        <button onclick="closeLetterModal()" class="font-display font-semibold text-sm bg-pastel-accent hover:bg-pastel-pink text-white px-6 py-2.5 rounded-full transition">Fechar cartinha</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== SCRIPTS ==================== -->
   <script>
     (function spawnBgHearts() {
       const container = document.getElementById('bg-hearts');
+      if (!container) return;
       const icons = ['💖', '💗', '🌸', '✨', '💕'];
       for (let i = 0; i < 12; i++) {
         const el = document.createElement('div');
@@ -579,6 +510,24 @@
         container.appendChild(el);
       }
     })();
+
+    function spawnHeartBurst(x, y) {
+      const px = typeof x === 'number' ? x : window.innerWidth / 2;
+      const py = typeof y === 'number' ? y : window.innerHeight / 2;
+      const emojis = ['💖', '✨', '💗', '🌸'];
+      for (let i = 0; i < 7; i++) {
+        const h = document.createElement('div');
+        h.className = 'burst-heart';
+        h.textContent = emojis[i % emojis.length];
+        h.style.left = px + 'px';
+        h.style.top = py + 'px';
+        const angle = (Math.PI * 2 * i) / 7;
+        h.style.setProperty('--dx', Math.cos(angle) * 70 + 'px');
+        h.style.setProperty('--dy', Math.sin(angle) * 70 - 20 + 'px');
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1100);
+      }
+    }
 
     function switchTab(tabId) {
       document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('active'));
@@ -597,7 +546,26 @@
       }
     }
 
-    // [EDITE AQUI 1: CARTINHAS]
+    function switchGameTab(tab) {
+      document.querySelectorAll('.game-subtab-btn').forEach(btn => {
+        const active = btn.dataset.gtab === tab;
+        btn.classList.toggle('active', active);
+        btn.classList.toggle('bg-pastel-pink', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white', !active);
+        btn.classList.toggle('text-pastel-plum', !active);
+      });
+      document.querySelectorAll('.game-subtab-content').forEach(el => {
+        el.classList.toggle('hidden', el.id !== 'gtab-' + tab);
+        el.classList.toggle('block', el.id === 'gtab-' + tab);
+      });
+      if (tab === 'sudoku') renderSudokuBoard();
+      if (tab === 'marretao') {
+        resizeGameCanvas();
+        drawGame();
+      }
+    }
+
     const lettersData = [
       {
         title: "Carta #01 • Feliz Aniversário!",
@@ -621,6 +589,7 @@
 
     function openLetterModal(index) {
       const data = lettersData[index];
+      if (!data) return;
       document.getElementById('modal-emoji').textContent = data.emoji;
       document.getElementById('modal-title').textContent = data.title;
       document.getElementById('modal-img').src = data.imgSrc;
@@ -632,8 +601,9 @@
       document.getElementById('letter-modal').classList.add('hidden');
     }
 
+    // ==================== MARRETÃO ====================
     const canvas = document.getElementById('gameCanvas');
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas ? canvas.getContext('2d') : null;
     const vignette = document.getElementById('danger-vignette');
 
     const MAP_SIZE = 13;
@@ -653,22 +623,17 @@
       [1,1,1,1,1,1,1,1,1,1,1,1,1],
     ];
 
-    let player, npc, pcs, gameState, keys, isHackingBtn, tileSize;
+    let player = { x: 1.5, y: 1.5, speed: 3.1, size: 0.55 };
+    let npc = { x: 11.5, y: 11.5, speed: 1.45, dirX: -1, dirY: 0, size: 0.65, targetCol: 1, targetRow: 11, recentTiles: [], stuckTimer: 0 };
+    let pcs = [];
+    let gameState = 'playing';
+    let keys = {};
+    let isHackingBtn = false;
+    let tileSize = 0;
 
     function initGameState() {
       player = { x: 1.5, y: 1.5, speed: 3.1, size: 0.55 };
-      npc = {
-        x: 11.5,
-        y: 11.5,
-        speed: 1.45,
-        dirX: -1,
-        dirY: 0,
-        size: 0.65,
-        targetCol: 1,
-        targetRow: 11,
-        recentTiles: [],
-        stuckTimer: 0
-      };
+      npc = { x: 11.5, y: 11.5, speed: 1.45, dirX: -1, dirY: 0, size: 0.65, targetCol: 1, targetRow: 11, recentTiles: [], stuckTimer: 0 };
       pcs = [
         { x: 11.5, y: 1.5, progress: 0, done: false },
         { x: 1.5,  y: 11.5, progress: 0, done: false },
@@ -678,18 +643,21 @@
       keys = {};
       isHackingBtn = false;
 
-      document.getElementById('game-over-overlay').classList.add('hidden');
-      document.getElementById('victory-overlay').classList.add('hidden');
-      vignette.style.opacity = '0';
+      document.getElementById('game-over-overlay')?.classList.add('hidden');
+      document.getElementById('victory-overlay')?.classList.add('hidden');
+      if (vignette) vignette.style.opacity = '0';
       updatePcCounter();
     }
 
     function updatePcCounter() {
-      const doneCount = pcs.filter(p => p.done).length;
-      document.getElementById('pc-counter').textContent = `PCs: ${doneCount}/3`;
+      const list = Array.isArray(pcs) ? pcs : [];
+      const doneCount = list.filter(p => p.done).length;
+      const el = document.getElementById('pc-counter');
+      if (el) el.textContent = `PC: ${doneCount}/3`;
     }
 
     function resizeGameCanvas() {
+      if (!canvas) return;
       const rect = canvas.parentElement.getBoundingClientRect();
       const size = Math.max(260, Math.floor(rect.width));
       canvas.width = size;
@@ -729,31 +697,19 @@
       for (let r = 1; r < MAP_SIZE - 1; r++) {
         for (let c = 1; c < MAP_SIZE - 1; c++) {
           if (baseMap[r][c] !== 0) continue;
-          const dist = Math.hypot(c - currentCol, r - currentRow);
-          if (dist >= 5) candidates.push({ col: c, row: r });
+          if (Math.hypot(c - currentCol, r - currentRow) >= 5) candidates.push({ col: c, row: r });
         }
       }
-      if (candidates.length === 0) {
-        npc.targetCol = 1;
-        npc.targetRow = 1;
-        return;
-      }
-      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+      const picked = candidates[Math.floor(Math.random() * candidates.length)] || { col: 1, row: 1 };
       npc.targetCol = picked.col;
       npc.targetRow = picked.row;
     }
 
     function getNextStepBFS(startCol, startRow, goalCol, goalRow) {
       if (startCol === goalCol && startRow === goalRow) return null;
-      const dirs = [
-        { dx: 1, dy: 0 },
-        { dx: -1, dy: 0 },
-        { dx: 0, dy: 1 },
-        { dx: 0, dy: -1 }
-      ];
+      const dirs = [{ dx: 1, dy: 0 }, { dx: -1, dy: 0 }, { dx: 0, dy: 1 }, { dx: 0, dy: -1 }];
       const queue = [{ col: startCol, row: startRow, firstDir: null }];
       const visited = new Set([`${startCol},${startRow}`]);
-
       while (queue.length > 0) {
         const curr = queue.shift();
         for (const d of dirs) {
@@ -784,12 +740,7 @@
         }
         if (col === npc.targetCol && row === npc.targetRow) pickNewNpcTarget(col, row);
         const step = getNextStepBFS(col, row, npc.targetCol, npc.targetRow);
-        if (step) {
-          npc.dirX = step.dx;
-          npc.dirY = step.dy;
-        } else {
-          pickNewNpcTarget(col, row);
-        }
+        if (step) { npc.dirX = step.dx; npc.dirY = step.dy; } else { pickNewNpcTarget(col, row); }
         if (npc.dirX !== 0) npc.y = centerY;
         if (npc.dirY !== 0) npc.x = centerX;
       }
@@ -804,12 +755,7 @@
         npc.stuckTimer = 0;
       } else {
         npc.stuckTimer += dt;
-        const dirs = [
-          { dx: 1, dy: 0 },
-          { dx: -1, dy: 0 },
-          { dx: 0, dy: 1 },
-          { dx: 0, dy: -1 }
-        ].filter(d => isWalkableTile(col + d.dx, row + d.dy));
+        const dirs = [{ dx: 1, dy: 0 }, { dx: -1, dy: 0 }, { dx: 0, dy: 1 }, { dx: 0, dy: -1 }].filter(d => isWalkableTile(col + d.dx, row + d.dy));
         if (dirs.length > 0) {
           const preferred = dirs.filter(d => !npc.recentTiles.includes(`${col + d.dx},${row + d.dy}`));
           const pool = preferred.length > 0 ? preferred : dirs;
@@ -817,26 +763,19 @@
           npc.dirX = chosen.dx;
           npc.dirY = chosen.dy;
         }
-        if (npc.stuckTimer > 0.6) {
-          pickNewNpcTarget(col, row);
-          npc.stuckTimer = 0;
-        }
+        if (npc.stuckTimer > 0.6) { pickNewNpcTarget(col, row); npc.stuckTimer = 0; }
       }
     }
 
     function updateGame(dt) {
-      if (gameState !== 'playing') return;
+      if (gameState !== 'playing' || !Array.isArray(pcs)) return;
 
       let vx = 0, vy = 0;
       if (keys['ArrowUp'] || keys['KeyW']) vy -= 1;
       if (keys['ArrowDown'] || keys['KeyS']) vy += 1;
       if (keys['ArrowLeft'] || keys['KeyA']) vx -= 1;
       if (keys['ArrowRight'] || keys['KeyD']) vx += 1;
-
-      if (vx !== 0 && vy !== 0) {
-        vx *= 0.7071;
-        vy *= 0.7071;
-      }
+      if (vx !== 0 && vy !== 0) { vx *= 0.7071; vy *= 0.7071; }
 
       const halfP = player.size / 2;
       const nextX = player.x + vx * player.speed * dt;
@@ -844,12 +783,10 @@
       if (canMoveTo(nextX, player.y, halfP)) player.x = nextX;
       if (canMoveTo(player.x, nextY, halfP)) player.y = nextY;
 
-      const hacking = keys['Space'] || keys['KeyE'] || isHackingBtn;
-      if (hacking) {
+      if (keys['Space'] || keys['KeyE'] || isHackingBtn) {
         for (const pc of pcs) {
           if (pc.done) continue;
-          const dist = Math.hypot(player.x - pc.x, player.y - pc.y);
-          if (dist < 1.15) {
+          if (Math.hypot(player.x - pc.x, player.y - pc.y) < 1.15) {
             pc.progress += dt * 42;
             if (pc.progress >= 100) {
               pc.progress = 100;
@@ -858,8 +795,8 @@
               playToneFeedback(587.33, "8n");
               if (pcs.every(p => p.done)) {
                 gameState = 'victory';
-                document.getElementById('victory-overlay').classList.remove('hidden');
-                vignette.style.opacity = '0';
+                document.getElementById('victory-overlay')?.classList.remove('hidden');
+                if (vignette) vignette.style.opacity = '0';
               }
             }
           }
@@ -870,83 +807,59 @@
 
       const dToPlayer = Math.hypot(player.x - npc.x, player.y - npc.y);
       const maxWarnDist = 4.2;
-      if (dToPlayer < maxWarnDist) {
-        const intensity = Math.min(1, (maxWarnDist - dToPlayer) / maxWarnDist);
-        vignette.style.opacity = (intensity * 0.9).toFixed(2);
-      } else {
-        vignette.style.opacity = '0';
+      if (vignette) {
+        vignette.style.opacity = dToPlayer < maxWarnDist ? (Math.min(1, (maxWarnDist - dToPlayer) / maxWarnDist) * 0.9).toFixed(2) : '0';
       }
 
       if (dToPlayer < 0.55) {
         gameState = 'gameover';
-        document.getElementById('game-over-overlay').classList.remove('hidden');
-        vignette.style.opacity = '0.9';
+        document.getElementById('game-over-overlay')?.classList.remove('hidden');
+        if (vignette) vignette.style.opacity = '0.9';
         playToneFeedback(140, "4n");
       }
     }
 
     function drawGame() {
-      if (!tileSize) return;
+      if (!ctx || !canvas || !tileSize) return;
       ctx.fillStyle = '#0f0f0f';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       for (let r = 0; r < MAP_SIZE; r++) {
         for (let c = 0; c < MAP_SIZE; c++) {
-          const x = c * tileSize;
-          const y = r * tileSize;
-          const cell = baseMap[r][c];
+          const x = c * tileSize, y = r * tileSize, cell = baseMap[r][c];
           if (cell === 1) {
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(x, y, tileSize, tileSize);
-            ctx.fillStyle = '#d4d4d4';
-            ctx.fillRect(x + 2, y + 2, tileSize - 4, tileSize - 4);
-            ctx.fillStyle = '#111111';
-            ctx.fillRect(x + 4, y + 4, tileSize - 8, tileSize - 8);
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y, tileSize, tileSize);
+            ctx.fillStyle = '#d4d4d4'; ctx.fillRect(x + 2, y + 2, tileSize - 4, tileSize - 4);
+            ctx.fillStyle = '#111111'; ctx.fillRect(x + 4, y + 4, tileSize - 8, tileSize - 8);
           } else if (cell === 2) {
-            ctx.fillStyle = '#555555';
-            ctx.fillRect(x, y, tileSize, tileSize);
-            ctx.fillStyle = '#bbbbbb';
-            ctx.fillRect(x + 3, y + tileSize * 0.4, tileSize - 6, tileSize * 0.2);
+            ctx.fillStyle = '#555555'; ctx.fillRect(x, y, tileSize, tileSize);
+            ctx.fillStyle = '#bbbbbb'; ctx.fillRect(x + 3, y + tileSize * 0.4, tileSize - 6, tileSize * 0.2);
           } else {
-            ctx.strokeStyle = '#1d1d1d';
-            ctx.lineWidth = 1;
-            ctx.strokeRect(x, y, tileSize, tileSize);
+            ctx.strokeStyle = '#1d1d1d'; ctx.lineWidth = 1; ctx.strokeRect(x, y, tileSize, tileSize);
           }
         }
       }
 
-      for (const pc of pcs) {
-        const px = pc.x * tileSize;
-        const py = pc.y * tileSize;
-        const s = tileSize * 0.6;
-        ctx.fillStyle = pc.done ? '#e5e5e5' : '#888888';
-        ctx.fillRect(px - s/2, py - s/2, s, s * 0.72);
-        ctx.fillStyle = pc.done ? '#111111' : '#ffffff';
-        ctx.fillRect(px - s/2 + 3, py - s/2 + 3, s - 6, s * 0.72 - 6);
-        ctx.fillStyle = '#cccccc';
-        ctx.fillRect(px - s/3, py + s * 0.26, s * 0.66, 4);
-
+      for (const pc of (Array.isArray(pcs) ? pcs : [])) {
+        const px = pc.x * tileSize, py = pc.y * tileSize, s = tileSize * 0.6;
+        ctx.fillStyle = pc.done ? '#e5e5e5' : '#888888'; ctx.fillRect(px - s/2, py - s/2, s, s * 0.72);
+        ctx.fillStyle = pc.done ? '#111111' : '#ffffff'; ctx.fillRect(px - s/2 + 3, py - s/2 + 3, s - 6, s * 0.72 - 6);
+        ctx.fillStyle = '#cccccc'; ctx.fillRect(px - s/3, py + s * 0.26, s * 0.66, 4);
         if (!pc.done && pc.progress > 0) {
-          ctx.fillStyle = '#000000';
-          ctx.fillRect(px - s/2, py - s/2 - 8, s, 5);
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(px - s/2 + 1, py - s/2 - 7, (s - 2) * (pc.progress / 100), 3);
+          ctx.fillStyle = '#000000'; ctx.fillRect(px - s/2, py - s/2 - 8, s, 5);
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(px - s/2 + 1, py - s/2 - 7, (s - 2) * (pc.progress / 100), 3);
         }
       }
 
       const pSize = tileSize * player.size;
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(player.x * tileSize - pSize/2, player.y * tileSize - pSize/2, pSize, pSize);
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(player.x * tileSize - pSize/2, player.y * tileSize - pSize/2, pSize, pSize);
       ctx.fillStyle = '#000000';
       ctx.fillRect(player.x * tileSize - pSize/4, player.y * tileSize - pSize/6, pSize/5, pSize/5);
       ctx.fillRect(player.x * tileSize + pSize/12, player.y * tileSize - pSize/6, pSize/5, pSize/5);
 
       const nSize = tileSize * npc.size;
-      ctx.fillStyle = '#000000';
-      ctx.fillRect(npc.x * tileSize - nSize/2, npc.y * tileSize - nSize/2, nSize, nSize);
-      ctx.strokeStyle = '#ffffff';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(npc.x * tileSize - nSize/2, npc.y * tileSize - nSize/2, nSize, nSize);
+      ctx.fillStyle = '#000000'; ctx.fillRect(npc.x * tileSize - nSize/2, npc.y * tileSize - nSize/2, nSize, nSize);
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.strokeRect(npc.x * tileSize - nSize/2, npc.y * tileSize - nSize/2, nSize, nSize);
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(npc.x * tileSize - nSize/3.2, npc.y * tileSize - nSize/5, nSize/4, nSize/5);
       ctx.fillRect(npc.x * tileSize + nSize/12, npc.y * tileSize - nSize/5, nSize/4, nSize/5);
@@ -964,7 +877,7 @@
 
     window.addEventListener('keydown', (e) => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyE'].includes(e.code)) {
-        if (document.getElementById('tab-minigames').classList.contains('active')) e.preventDefault();
+        if (document.getElementById('tab-minigames')?.classList.contains('active')) e.preventDefault();
       }
       keys[e.code] = true;
     });
@@ -972,6 +885,7 @@
 
     function bindHoldButton(id, keyCode) {
       const btn = document.getElementById(id);
+      if (!btn) return;
       const start = (e) => { e.preventDefault(); keys[keyCode] = true; };
       const end = (e) => { e.preventDefault(); keys[keyCode] = false; };
       btn.addEventListener('touchstart', start, { passive: false });
@@ -986,77 +900,48 @@
     bindHoldButton('btn-right', 'ArrowRight');
 
     const hackBtn = document.getElementById('btn-hack');
-    const startHack = (e) => { e.preventDefault(); isHackingBtn = true; };
-    const endHack = (e) => { e.preventDefault(); isHackingBtn = false; };
-    hackBtn.addEventListener('touchstart', startHack, { passive: false });
-    hackBtn.addEventListener('touchend', endHack, { passive: false });
-    hackBtn.addEventListener('mousedown', startHack);
-    hackBtn.addEventListener('mouseup', endHack);
-    hackBtn.addEventListener('mouseleave', endHack);
+    if (hackBtn) {
+      const startHack = (e) => { e.preventDefault(); isHackingBtn = true; };
+      const endHack = (e) => { e.preventDefault(); isHackingBtn = false; };
+      hackBtn.addEventListener('touchstart', startHack, { passive: false });
+      hackBtn.addEventListener('touchend', endHack, { passive: false });
+      hackBtn.addEventListener('mousedown', startHack);
+      hackBtn.addEventListener('mouseup', endHack);
+      hackBtn.addEventListener('mouseleave', endHack);
+    }
 
     function playToneFeedback(freq, dur) {
       try {
-        if (Tone.context.state !== 'running') return;
+        if (typeof Tone === 'undefined' || Tone.context.state !== 'running') return;
         const synth = new Tone.Synth().toDestination();
         synth.volume.value = -10;
         synth.triggerAttackRelease(freq, dur);
-      } catch (e) {}
+      } catch (_) {}
     }
 
-    // [EDITE AQUI 2: PLAYLIST]
-  const playlist = [
-      {
-        title: "Ter o coração no chão",
-        artist: "ANAVITÓRIA",
-        emoji: "💗",
-        cover: "img/capa1.png",
-        dedication: "É assim que eu me sinto todas ás vezes em que estou com você.",
-        src: "media/musica1.mp3",
-        durationSec: 194
-      },
-      {
-        title: "Último Romance",
-        artist: "Los Hermanos",
-        emoji: "🌑",
-        cover: "img/capa2.png",
-        dedication: "Assim que eu percebi esse sentimento... Foi como...",
-        src: "media/musica2.mp3",
-        durationSec: 264
-      },
-      {
-        title: "Easy",
-        artist: "Camila Cabello",
-        emoji: "✨",
-        cover: "img/capa3.png",
-        dedication: "E eu acho incrivel como você consegue me fazer sentir a pessoa mais especial do universo.",
-        src: "media/musica3.mp3",
-        durationSec: 194
-      }
+    // ==================== PLAYLIST ====================
+    const playlist = [
+      { title: "Ter o coração no chão", artist: "ANAVITÓRIA", emoji: "💗", cover: "img/capa1.png", dedication: "É assim que eu me sinto todas ás vezes em que estou com você.", src: "media/musica1.mp3", durationSec: 194 },
+      { title: "Último Romance", artist: "Los Hermanos", emoji: "🌑", cover: "img/capa2.png", dedication: "Assim que eu percebi esse sentimento... Foi como...", src: "media/musica2.mp3", durationSec: 264 },
+      { title: "Easy", artist: "Camila Cabello", emoji: "✨", cover: "img/capa3.png", dedication: "E eu acho incrivel como você consegue me fazer sentir a pessoa mais especial do universo.", src: "media/musica3.mp3", durationSec: 194 }
     ];
 
-    let currentTrackIdx = 0;
-    let isPlaying = false;
-    let simTimer = null;
-    let simCurrentSec = 0;
+    let currentTrackIdx = 0, isPlaying = false, simTimer = null, simCurrentSec = 0;
     const audioEl = document.getElementById('audio-element');
     const mp4Card = document.getElementById('mp4-player');
 
     function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${m}:${s.toString().padStart(2, '0')}`;
+      return `${Math.floor(sec / 60)}:${Math.floor(sec % 60).toString().padStart(2, '0')}`;
     }
 
     function renderPlaylist() {
       const listEl = document.getElementById('playlist-list');
+      if (!listEl) return;
       listEl.innerHTML = '';
       playlist.forEach((track, i) => {
         const active = i === currentTrackIdx;
         const item = document.createElement('button');
-        item.onclick = () => {
-          currentTrackIdx = i;
-          loadTrack(true);
-        };
+        item.onclick = () => { currentTrackIdx = i; loadTrack(true); };
         item.className = `w-full text-left p-3.5 rounded-2xl border flex items-center justify-between transition ${active ? 'bg-pastel-soft border-pastel-accent shadow-sm' : 'bg-white border-pastel-baby/50 hover:bg-pastel-bg'}`;
         item.innerHTML = `
           <div class="flex items-center gap-3">
@@ -1077,57 +962,50 @@
 
     function loadTrack(autoPlay = false) {
       const track = playlist[currentTrackIdx];
+      if (!track) return;
       const coverImg = document.getElementById('player-cover-img');
       const coverEmoji = document.getElementById('player-cover-emoji');
-
-      coverEmoji.textContent = track.emoji;
-      if (track.cover) {
-        coverImg.src = track.cover;
-        coverImg.classList.remove('hidden');
-        coverEmoji.classList.add('hidden');
-        coverImg.onerror = () => {
+      if (coverEmoji) coverEmoji.textContent = track.emoji;
+      if (coverImg && coverEmoji) {
+        if (track.cover) {
+          coverImg.src = track.cover;
+          coverImg.classList.remove('hidden');
+          coverEmoji.classList.add('hidden');
+          coverImg.onerror = () => { coverImg.classList.add('hidden'); coverEmoji.classList.remove('hidden'); };
+        } else {
           coverImg.classList.add('hidden');
           coverEmoji.classList.remove('hidden');
-        };
-      } else {
-        coverImg.classList.add('hidden');
-        coverEmoji.classList.remove('hidden');
+        }
       }
-
       document.getElementById('player-title').textContent = track.title;
       document.getElementById('player-artist').textContent = track.artist;
       document.getElementById('player-dedication').textContent = `"${track.dedication}"`;
       document.getElementById('time-duration').textContent = formatTime(track.durationSec);
       document.getElementById('progress-bar').style.width = '0%';
       document.getElementById('time-current').textContent = '0:00';
-      document.getElementById('player-mode-badge').classList.add('hidden');
+      document.getElementById('player-mode-badge')?.classList.add('hidden');
 
       clearInterval(simTimer);
       simCurrentSec = 0;
-      audioEl.src = track.src;
+      if (audioEl) audioEl.src = track.src;
 
-      if (autoPlay) startPlayback();
-      else stopPlaybackUI();
+      if (autoPlay) startPlayback(); else stopPlaybackUI();
       renderPlaylist();
     }
 
     function startPlayback() {
       isPlaying = true;
-      mp4Card.classList.add('playing');
+      mp4Card?.classList.add('playing');
       document.getElementById('btn-play-pause').textContent = '⏸';
-
-      audioEl.play().then(() => {
-        document.getElementById('player-mode-badge').classList.add('hidden');
+      audioEl?.play().then(() => {
+        document.getElementById('player-mode-badge')?.classList.add('hidden');
       }).catch(() => {
-        document.getElementById('player-mode-badge').classList.remove('hidden');
+        document.getElementById('player-mode-badge')?.classList.remove('hidden');
         clearInterval(simTimer);
         simTimer = setInterval(() => {
           const track = playlist[currentTrackIdx];
           simCurrentSec += 0.25;
-          if (simCurrentSec >= track.durationSec) {
-            nextTrack();
-            return;
-          }
+          if (simCurrentSec >= track.durationSec) { nextTrack(); return; }
           document.getElementById('time-current').textContent = formatTime(simCurrentSec);
           document.getElementById('progress-bar').style.width = `${(simCurrentSec / track.durationSec) * 100}%`;
         }, 250);
@@ -1137,86 +1015,35 @@
 
     function stopPlaybackUI() {
       isPlaying = false;
-      mp4Card.classList.remove('playing');
+      mp4Card?.classList.remove('playing');
       document.getElementById('btn-play-pause').textContent = '▶';
-      audioEl.pause();
+      audioEl?.pause();
       clearInterval(simTimer);
       renderPlaylist();
     }
 
-    function togglePlay() {
-      if (isPlaying) stopPlaybackUI();
-      else startPlayback();
-    }
+    function togglePlay() { if (isPlaying) stopPlaybackUI(); else startPlayback(); }
+    function prevTrack() { currentTrackIdx = (currentTrackIdx - 1 + playlist.length) % playlist.length; loadTrack(isPlaying); }
+    function nextTrack() { currentTrackIdx = (currentTrackIdx + 1) % playlist.length; loadTrack(isPlaying); }
 
-    function prevTrack() {
-      currentTrackIdx = (currentTrackIdx - 1 + playlist.length) % playlist.length;
-      loadTrack(isPlaying);
-    }
-
-    function nextTrack() {
-      currentTrackIdx = (currentTrackIdx + 1) % playlist.length;
-      loadTrack(isPlaying);
-    }
-
-    audioEl.addEventListener('timeupdate', () => {
+    audioEl?.addEventListener('timeupdate', () => {
       if (!audioEl.duration) return;
       document.getElementById('time-current').textContent = formatTime(audioEl.currentTime);
       document.getElementById('time-duration').textContent = formatTime(audioEl.duration);
       document.getElementById('progress-bar').style.width = `${(audioEl.currentTime / audioEl.duration) * 100}%`;
     });
-    audioEl.addEventListener('ended', nextTrack);
+    audioEl?.addEventListener('ended', nextTrack);
 
+    // ==================== PACOTINHOS POKÉMON ====================
     const pokemonPacks = [
-      [
-        "Seu jeito único de ver as coisas e de falar sobre o que sente.",
-        "A paciência e o carinho que você tem nas nossas conversas.",
-        "Sua força enorme, mesmo nos dias que parecem mais difíceis.",
-        "O quanto você me faz querer ser uma pessoa melhor.",
-        "O seu gosto musical e as coisas que você gosta de compartilhar."
-      ],
-      [
-        "A sensação boa de esperar o fim da noite só pra falar com você.",
-        "Como você consegue me acalmar só por estar ali.",
-        "A sua sinceridade, mesmo quando o assunto é complicado.",
-        "O carinho que você demonstra nos pequenos detalhes.",
-        "Como eu me sinto eu mesmo quando tô conversando com você."
-      ],
-      [
-        "O seu sorriso (mesmo quando eu só consigo imaginar).",
-        "O jeito que você se importa com as pessoas que ama.",
-        "As risadas que a gente dá das mesmas bobagens.",
-        "O fato de você tornar qualquer dia chato muito mais leve.",
-        "Como você me faz sentir especial todos os dias."
-      ],
-      [
-        "A sua inteligência e criatividade em tudo que você faz.",
-        "A forma como você me apoia e torce por mim.",
-        "As nossas conversas aleatórias que viram as melhores memórias.",
-        "O seu jeitinho fofo quando fica animada com alguma coisa.",
-        "Como eu amo ouvir você falando sobre o seu dia."
-      ],
-      [
-        "Você ser a minha pessoa favorita no mundo inteiro.",
-        "A nossa conexão que não diminui com nada.",
-        "Todos os planos que eu ainda quero realizar com você.",
-        "O simples fato de você existir do jeitinho que você é.",
-        "Porque eu te amo muito, bebê! 💖"
-      ]
+      ["Seu jeito único de ver as coisas e de falar sobre o que sente.", "A paciência e o carinho que você tem nas nossas conversas.", "Sua força enorme, mesmo nos dias que parecem mais difíceis.", "O quanto você me faz querer ser uma pessoa melhor.", "O seu gosto musical e as coisas que você gosta de compartilhar."],
+      ["A sensação boa de esperar o fim da noite só pra falar com você.", "Como você consegue me acalmar só por estar ali.", "A sua sinceridade, mesmo quando o assunto é complicado.", "O carinho que você demonstra nos pequenos detalhes.", "Como eu me sinto eu mesmo quando tô conversando com você."],
+      ["O seu sorriso (mesmo quando eu só consigo imaginar).", "O jeito que você se importa com as pessoas que ama.", "As risadas que a gente dá das mesmas bobagens.", "O fato de você tornar qualquer dia chato muito mais leve.", "Como você me faz sentir especial todos os dias."],
+      ["A sua inteligência e criatividade em tudo que você faz.", "A forma como você me apoia e torce por mim.", "As nossas conversas aleatórias que viram as melhores memórias.", "O seu jeitinho fofo quando fica animada com alguma coisa.", "Como eu amo ouvir você falando sobre o seu dia."],
+      ["Você ser a minha pessoa favorita no mundo inteiro.", "A nossa conexão que não diminui com nada.", "Todos os planos que eu ainda quero realizar com você.", "O simples fato de você existir do jeitinho que você é.", "Porque eu te amo muito, bebê! 💖"]
     ];
 
-    const packArtPaths = [
-      "img/pacote.png",
-      "img/pacote.png",
-      "img/pacote.png",
-      "img/pacote.png",
-      "img/pacote.png"
-    ];
-
-    let openedPacks = new Set();
-    let activePackIdx = null;
-    let remainingPackCards = [];
-    let isSwipingCard = false;
+    let openedPacks = new Set(), activePackIdx = null, remainingPackCards = [], isSwipingCard = false;
 
     function renderPacks() {
       const grid = document.getElementById('packs-grid');
@@ -1230,32 +1057,22 @@
       counter.textContent = remaining;
 
       if (remaining === 0 && activePackIdx === null) {
-        grid.classList.add('hidden');
-        revealArea.classList.add('hidden');
-        emptyArea.classList.remove('hidden');
+        grid.classList.add('hidden'); revealArea.classList.add('hidden'); emptyArea.classList.remove('hidden');
         return;
       }
 
-      grid.classList.remove('hidden');
-      emptyArea.classList.add('hidden');
+      grid.classList.remove('hidden'); emptyArea.classList.add('hidden');
 
       pokemonPacks.forEach((_, idx) => {
         const isOpened = openedPacks.has(idx);
         const btn = document.createElement('button');
         btn.type = 'button';
-        // Permite abrir qualquer pacote ainda não aberto, mesmo se outro já estiver na tela
         btn.disabled = isOpened;
         btn.addEventListener('click', (e) => openPack(idx, e));
-        btn.className = `p-2.5 rounded-2xl border-2 flex flex-col items-center justify-center gap-1.5 transition shadow-sm ${
-          isOpened
-            ? 'bg-gray-100 border-gray-200 opacity-45 cursor-default'
-            : 'bg-white border-pastel-baby hover:border-pastel-pink hover:-translate-y-1 cursor-pointer'
-        }`;
-
-        const artSrc = packArtPaths[idx] || "img/pacote.png";
+        btn.className = `p-2.5 rounded-2xl border-2 flex flex-col items-center justify-center gap-1.5 transition shadow-sm ${isOpened ? 'bg-gray-100 border-gray-200 opacity-45 cursor-default' : 'bg-white border-pastel-baby hover:border-pastel-pink hover:-translate-y-1 cursor-pointer'}`;
         btn.innerHTML = `
           <div class="w-full aspect-[3/4] rounded-xl overflow-hidden bg-pastel-soft flex items-center justify-center relative">
-            <img src="${artSrc}" alt="Pacote ${idx + 1}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <img src="img/pacote.png" alt="Pacote ${idx + 1}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
             <span class="hidden w-full h-full items-center justify-center text-3xl">${isOpened ? '📭' : '🎁'}</span>
           </div>
           <span class="font-display font-bold text-xs text-pastel-plum">Pacote ${idx + 1}</span>
@@ -1267,113 +1084,70 @@
 
     function openPack(idx, event) {
       if (openedPacks.has(idx)) return;
-      if (event && typeof spawnHeartBurst === 'function') {
-        try { spawnHeartBurst(event.clientX, event.clientY); } catch (_) {}
-      }
+      if (event) { try { spawnHeartBurst(event.clientX, event.clientY); } catch (_) {} }
       isSwipingCard = false;
       activePackIdx = idx;
       remainingPackCards = pokemonPacks[idx].map((text, i) => ({ number: i + 1, text }));
       const revealArea = document.getElementById('pack-reveal-area');
-      if (revealArea) {
-        revealArea.classList.remove('hidden');
-        revealArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+      if (revealArea) { revealArea.classList.remove('hidden'); revealArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
       renderCardStack();
       renderPacks();
     }
 
     function closePackPreview() {
-      activePackIdx = null;
-      remainingPackCards = [];
-      isSwipingCard = false;
-      const revealArea = document.getElementById('pack-reveal-area');
-      if (revealArea) revealArea.classList.add('hidden');
+      activePackIdx = null; remainingPackCards = []; isSwipingCard = false;
+      document.getElementById('pack-reveal-area')?.classList.add('hidden');
       renderPacks();
     }
 
     function renderCardStack() {
       const stack = document.getElementById('pokemon-card-stack');
       const progress = document.getElementById('pack-card-progress');
-      if (!stack || !progress) return;
+      if (!stack || !progress || activePackIdx === null) return;
 
       const total = pokemonPacks[activePackIdx].length;
       progress.textContent = `Pacote ${activePackIdx + 1} • ${remainingPackCards.length} de ${total} carta(s) na pilha`;
       stack.innerHTML = '';
 
       if (remainingPackCards.length === 0) {
-        openedPacks.add(activePackIdx);
-        activePackIdx = null;
-        isSwipingCard = false;
-        document.getElementById('pack-reveal-area').classList.add('hidden');
+        openedPacks.add(activePackIdx); activePackIdx = null; isSwipingCard = false;
+        document.getElementById('pack-reveal-area')?.classList.add('hidden');
         renderPacks();
         return;
       }
 
-      // Renderiza de trás pra frente para a carta 0 ficar no topo
       for (let i = remainingPackCards.length - 1; i >= 0; i--) {
         const cardData = remainingPackCards[i];
         const depth = Math.min(i, 4);
         const cardEl = document.createElement('div');
         const isTop = i === 0;
-
-        cardEl.className = `absolute inset-0 rounded-2xl border-2 p-5 flex flex-col justify-between shadow-xl transition-all duration-300 ${
-          isTop
-            ? 'bg-gradient-to-br from-white via-pastel-bg to-pastel-soft border-pastel-pink cursor-grab active:cursor-grabbing z-30'
-            : 'bg-white border-pastel-baby pointer-events-none'
-        }`;
-
+        cardEl.className = `absolute inset-0 rounded-2xl border-2 p-5 flex flex-col justify-between shadow-xl transition-all duration-300 ${isTop ? 'bg-gradient-to-br from-white via-pastel-bg to-pastel-soft border-pastel-pink cursor-grab active:cursor-grabbing z-30' : 'bg-white border-pastel-baby pointer-events-none'}`;
         const rot = isTop ? 0 : (i % 2 === 0 ? depth * 1.6 : -depth * 1.6);
         cardEl.style.transform = `translateY(${depth * 6}px) translateX(${(i % 2 === 0 ? 1 : -1) * depth * 3}px) scale(${1 - depth * 0.035}) rotate(${rot}deg)`;
         cardEl.style.zIndex = String(40 - i);
-
         cardEl.innerHTML = `
-          <div class="flex items-center justify-between text-[11px] font-bold text-pastel-pink uppercase tracking-wider">
-            <span>★ Carta #${cardData.number}</span>
-            <span>PKMN • LOVE</span>
-          </div>
-          <div class="my-auto py-3">
-            <div class="text-3xl mb-2">💖</div>
-            <p class="font-display text-base sm:text-lg font-semibold text-pastel-plum leading-snug">${cardData.text}</p>
-          </div>
-          <div class="text-[10px] text-pastel-muted font-semibold">
-            ${isTop ? 'Clique para deslizar →' : ''}
-          </div>
+          <div class="flex items-center justify-between text-[11px] font-bold text-pastel-pink uppercase tracking-wider"><span>★ Carta #${cardData.number}</span><span>PKMN • LOVE</span></div>
+          <div class="my-auto py-3"><div class="text-3xl mb-2">💖</div><p class="font-display text-base sm:text-lg font-semibold text-pastel-plum leading-snug">${cardData.text}</p></div>
+          <div class="text-[10px] text-pastel-muted font-semibold">${isTop ? 'Clique para deslizar →' : ''}</div>
         `;
-
         if (isTop) {
-          let startX = 0;
-          let dragged = false;
-          cardEl.addEventListener('pointerdown', (e) => {
-            if (isSwipingCard) return;
-            startX = e.clientX;
-            dragged = false;
-            cardEl.setPointerCapture(e.pointerId);
-          });
+          let startX = 0, dragged = false;
+          cardEl.addEventListener('pointerdown', (e) => { if (isSwipingCard) return; startX = e.clientX; dragged = false; cardEl.setPointerCapture(e.pointerId); });
           cardEl.addEventListener('pointermove', (e) => {
             if (!startX || isSwipingCard) return;
             const dx = e.clientX - startX;
             if (Math.abs(dx) > 8) dragged = true;
-            if (dragged) {
-              cardEl.style.transition = 'none';
-              cardEl.style.transform = `translateX(${dx}px) rotate(${dx * 0.06}deg)`;
-            }
+            if (dragged) { cardEl.style.transition = 'none'; cardEl.style.transform = `translateX(${dx}px) rotate(${dx * 0.06}deg)`; }
           });
           cardEl.addEventListener('pointerup', (e) => {
             if (!startX || isSwipingCard) return;
-            const dx = e.clientX - startX;
-            startX = 0;
-            if (Math.abs(dx) > 65) {
-              dismissTopCard(cardEl, dx >= 0 ? 1 : -1);
-            } else if (!dragged) {
-              dismissTopCard(cardEl, 1);
-            } else {
-              cardEl.style.transition = 'transform 0.2s ease-out';
-              cardEl.style.transform = 'translateX(0px) rotate(0deg)';
-            }
+            const dx = e.clientX - startX; startX = 0;
+            if (Math.abs(dx) > 65) dismissTopCard(cardEl, dx >= 0 ? 1 : -1);
+            else if (!dragged) dismissTopCard(cardEl, 1);
+            else { cardEl.style.transition = 'transform 0.2s ease-out'; cardEl.style.transform = 'translateX(0px) rotate(0deg)'; }
           });
           cardEl.addEventListener('click', () => dismissTopCard(cardEl, 1));
         }
-
         stack.appendChild(cardEl);
       }
     }
@@ -1384,45 +1158,94 @@
       cardEl.style.transition = 'transform 0.32s ease-out, opacity 0.32s ease-out';
       cardEl.style.transform = `translateX(${dir * 145}%) rotate(${dir * 18}deg)`;
       cardEl.style.opacity = '0';
-
-      setTimeout(() => {
-        remainingPackCards.shift();
-        isSwipingCard = false;
-        renderCardStack();
-      }, 300);
+      setTimeout(() => { remainingPackCards.shift(); isSwipingCard = false; renderCardStack(); }, 300);
     }
 
     function resetPacks() {
-      openedPacks.clear();
-      activePackIdx = null;
-      remainingPackCards = [];
-      isSwipingCard = false;
-      const revealArea = document.getElementById('pack-reveal-area');
-      if (revealArea) revealArea.classList.add('hidden');
+      openedPacks.clear(); activePackIdx = null; remainingPackCards = []; isSwipingCard = false;
+      document.getElementById('pack-reveal-area')?.classList.add('hidden');
       renderPacks();
     }
 
-    window.openPack = openPack;
-    window.closePackPreview = closePackPreview;
-    window.resetPacks = resetPacks;
-    ;
+    function nextPackCard() {
+      const stack = document.getElementById('pokemon-card-stack');
+      const topCard = stack ? stack.lastElementChild : null;
+      if (topCard) dismissTopCard(topCard, 1); else renderCardStack();
+    }
+
+    // ==================== SUDOKU ====================
+    const BASE_SUDOKU = [
+      [5,3,4,6,7,8,9,1,2],
+      [6,7,2,1,9,5,3,4,8],
+      [1,9,8,3,4,2,5,6,7],
+      [8,5,9,7,6,1,4,2,3],
+      [4,2,6,8,5,3,7,9,1],
+      [7,1,3,9,2,4,8,5,6],
+      [9,6,1,5,3,7,2,8,4],
+      [2,8,7,4,1,9,6,3,5],
+      [3,4,5,2,8,6,1,7,9]
+    ];
+
+    let sudokuLevel = 'normal', sudokuSolution = [], sudokuPuzzle = [], sudokuBoard = [], sudokuSelected = null;
+
+    function generatePermutedSudoku(avoidSig = '') {
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const digits = [1,2,3,4,5,6,7,8,9].sort(() => Math.random() - 0.5);
+        const map = {};
+        for (let i = 0; i < 9; i++) map[i + 1] = digits[i];
+        let grid = BASE_SUDOKU.map(row => row.map(v => map[v]));
+
+        const bandOrder = [0,1,2].sort(() => Math.random() - 0.5);
+        const rowOrder = [];
+        bandOrder.forEach(b => rowOrder.push(...[0,1,2].sort(() => Math.random() - 0.5).map(r => b * 3 + r)));
+        grid = rowOrder.map(r => grid[r]);
+
+        const stackOrder = [0,1,2].sort(() => Math.random() - 0.5);
+        const colOrder = [];
+        stackOrder.forEach(s => colOrder.push(...[0,1,2].sort(() => Math.random() - 0.5).map(c => s * 3 + c)));
+        grid = grid.map(row => colOrder.map(c => row[c]));
+
+        const sig = JSON.stringify(grid);
+        if (sig !== avoidSig || attempt === 7) {
+          const removals = sudokuLevel === 'normal' ? 32 : sudokuLevel === 'medio' ? 44 : 54;
+          const puzzle = grid.map(r => r.slice());
+          const positions = [];
+          for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) positions.push([r, c]);
+          positions.sort(() => Math.random() - 0.5);
+          for (let i = 0; i < removals; i++) { const [r, c] = positions[i]; puzzle[r][c] = 0; }
+          return { solution: grid, puzzle };
+        }
+      }
+      return { solution: BASE_SUDOKU, puzzle: BASE_SUDOKU };
+    }
+
+    function saveSudokuState() {
+      try {
+        localStorage.setItem('manu_sudoku_state_' + sudokuLevel, JSON.stringify({ solution: sudokuSolution, puzzle: sudokuPuzzle, board: sudokuBoard }));
+      } catch (_) {}
+    }
+
+    function selectSudokuLevel(lvl) {
+      sudokuLevel = lvl;
+      ['normal', 'medio', 'dificil'].forEach(l => {
+        const btn = document.getElementById('sdk-lvl-' + l);
+        if (!btn) return;
+        btn.classList.toggle('bg-pastel-pink', l === lvl);
+        btn.classList.toggle('text-white', l === lvl);
+        btn.classList.toggle('bg-white', l !== lvl);
+        btn.classList.toggle('text-pastel-plum', l !== lvl);
+      });
+      loadOrCreateSudoku();
+    }
 
     function loadOrCreateSudoku() {
       const saved = localStorage.getItem('manu_sudoku_state_' + sudokuLevel);
       if (saved) {
         try {
           const data = JSON.parse(saved);
-          sudokuSolution = data.solution;
-          sudokuPuzzle = data.puzzle;
-          sudokuBoard = data.board;
-        } catch {
-          newSudokuGame(false);
-          return;
-        }
-      } else {
-        newSudokuGame(false);
-        return;
-      }
+          sudokuSolution = data.solution; sudokuPuzzle = data.puzzle; sudokuBoard = data.board;
+        } catch { newSudokuGame(false); return; }
+      } else { newSudokuGame(false); return; }
       const statusEl = document.getElementById('sudoku-status');
       if (statusEl) statusEl.textContent = '';
       renderSudokuBoard();
@@ -1431,9 +1254,7 @@
     function newSudokuGame(forceNew) {
       const lastSig = localStorage.getItem('manu_sudoku_last_' + sudokuLevel) || '';
       const gen = generatePermutedSudoku(forceNew ? JSON.stringify(sudokuSolution) : lastSig);
-      sudokuSolution = gen.solution;
-      sudokuPuzzle = gen.puzzle;
-      sudokuBoard = gen.puzzle.map(r => r.slice());
+      sudokuSolution = gen.solution; sudokuPuzzle = gen.puzzle; sudokuBoard = gen.puzzle.map(r => r.slice());
       localStorage.setItem('manu_sudoku_last_' + sudokuLevel, JSON.stringify(sudokuSolution));
       saveSudokuState();
       const statusEl = document.getElementById('sudoku-status');
@@ -1443,21 +1264,18 @@
 
     function renderSudokuBoard() {
       const container = document.getElementById('sudoku-board');
-      if (!container) return;
+      if (!container || !Array.isArray(sudokuBoard) || sudokuBoard.length !== 9) return;
       container.innerHTML = '';
       for (let r = 0; r < 9; r++) {
         for (let c = 0; c < 9; c++) {
-          const val = sudokuBoard[r][c];
-          const fixed = sudokuPuzzle[r][c] !== 0;
+          const val = sudokuBoard[r][c], fixed = sudokuPuzzle[r][c] !== 0;
           const selected = sudokuSelected && sudokuSelected.r === r && sudokuSelected.c === c;
           const cell = document.createElement('button');
           cell.onclick = () => { sudokuSelected = { r, c }; renderSudokuBoard(); };
           const bRight = (c === 2 || c === 5) ? 'border-r-2 border-r-pastel-plum' : 'border-r border-r-pastel-baby';
           const bBottom = (r === 2 || r === 5) ? 'border-b-2 border-b-pastel-plum' : 'border-b border-b-pastel-baby';
           const wrong = !fixed && val !== 0 && val !== sudokuSolution[r][c];
-          cell.className = `aspect-square flex items-center justify-center text-sm sm:text-base font-display ${bRight} ${bBottom} ${
-            selected ? 'bg-pastel-baby' : fixed ? 'bg-pastel-bg font-bold text-pastel-plum' : 'bg-white text-pastel-pink font-semibold'
-          } ${wrong ? 'text-red-500 bg-red-50' : ''}`;
+          cell.className = `aspect-square flex items-center justify-center text-sm sm:text-base font-display ${bRight} ${bBottom} ${selected ? 'bg-pastel-baby' : fixed ? 'bg-pastel-bg font-bold text-pastel-plum' : 'bg-white text-pastel-pink font-semibold'} ${wrong ? 'text-red-500 bg-red-50' : ''}`;
           cell.textContent = val === 0 ? '' : val;
           container.appendChild(cell);
         }
@@ -1471,9 +1289,7 @@
       sudokuBoard[r][c] = n;
       saveSudokuState();
       renderSudokuBoard();
-
-      const won = sudokuBoard.every((row, ri) => row.every((v, ci) => v === sudokuSolution[ri][ci]));
-      if (won) {
+      if (sudokuBoard.every((row, ri) => row.every((v, ci) => v === sudokuSolution[ri][ci]))) {
         const statusEl = document.getElementById('sudoku-status');
         if (statusEl) statusEl.textContent = 'Parabéns, Manu! Você completou! Gerando um novo diferente... 🎉';
         localStorage.removeItem('manu_sudoku_state_' + sudokuLevel);
@@ -1484,160 +1300,89 @@
     // ==================== SONIC PIXEL RUNNER ====================
     const sonicCanvas = document.getElementById('sonicCanvas');
     const sCtx = sonicCanvas ? sonicCanvas.getContext('2d') : null;
-    let sonicLevel = 'normal';
-    let sonicRunning = false;
-    let sonicY = 176, sonicVy = 0, sonicOnGround = true;
-    let sonicRings = 0, sonicScore = 0;
-    let sonicObstacles = [];
-    let sonicRingItems = [];
-    let sonicTimer = 0;
+    let sonicLevel = 'normal', sonicRunning = false, sonicY = 176, sonicVy = 0, sonicOnGround = true;
+    let sonicRings = 0, sonicScore = 0, sonicObstacles = [], sonicRingItems = [], sonicTimer = 0;
 
     function setSonicLevel(lvl) {
       sonicLevel = lvl;
       ['normal', 'medio', 'dificil'].forEach(l => {
         const b = document.getElementById('snc-lvl-' + l);
         if (!b) return;
-        b.classList.toggle('bg-blue-500', l === lvl);
-        b.classList.toggle('text-white', l === lvl);
-        b.classList.toggle('bg-white', l !== lvl);
-        b.classList.toggle('text-pastel-plum', l !== lvl);
+        b.classList.toggle('bg-blue-500', l === lvl); b.classList.toggle('text-white', l === lvl);
+        b.classList.toggle('bg-white', l !== lvl); b.classList.toggle('text-pastel-plum', l !== lvl);
       });
       startSonicGame();
     }
 
-    function getSonicSpeed() {
-      return sonicLevel === 'normal' ? 4.2 : sonicLevel === 'medio' ? 5.8 : 7.4;
-    }
+    function getSonicSpeed() { return sonicLevel === 'normal' ? 4.2 : sonicLevel === 'medio' ? 5.8 : 7.4; }
 
     function startSonicGame() {
-      sonicRunning = true;
-      sonicY = 176; sonicVy = 0; sonicOnGround = true;
-      sonicRings = 0; sonicScore = 0;
-      sonicObstacles = []; sonicRingItems = [];
-      sonicTimer = 0;
+      sonicRunning = true; sonicY = 176; sonicVy = 0; sonicOnGround = true;
+      sonicRings = 0; sonicScore = 0; sonicObstacles = []; sonicRingItems = []; sonicTimer = 0;
       document.getElementById('sonic-rings').textContent = '0';
       document.getElementById('sonic-score').textContent = '0';
-      document.getElementById('sonic-overlay').classList.add('hidden');
+      document.getElementById('sonic-overlay')?.classList.add('hidden');
     }
 
     function sonicJump() {
       if (!sonicRunning) { startSonicGame(); return; }
-      if (sonicOnGround) {
-        sonicVy = -11.5;
-        sonicOnGround = false;
-      }
+      if (sonicOnGround) { sonicVy = -11.5; sonicOnGround = false; }
     }
 
     window.addEventListener('keydown', (e) => {
       const sonicTab = document.getElementById('gtab-sonic');
-      if (e.code === 'Space' && sonicTab && !sonicTab.classList.contains('hidden')) {
-        e.preventDefault();
-        sonicJump();
-      }
+      if (e.code === 'Space' && sonicTab && !sonicTab.classList.contains('hidden')) { e.preventDefault(); sonicJump(); }
     });
 
     function updateSonic() {
       if (!sonicRunning) return;
-      const spd = getSonicSpeed();
-      sonicTimer++;
-      sonicScore += 1;
+      const spd = getSonicSpeed(); sonicTimer++; sonicScore += 1;
       document.getElementById('sonic-score').textContent = Math.floor(sonicScore / 5);
-
-      sonicVy += 0.65;
-      sonicY += sonicVy;
+      sonicVy += 0.65; sonicY += sonicVy;
       if (sonicY >= 176) { sonicY = 176; sonicVy = 0; sonicOnGround = true; }
-
-      if (sonicTimer % Math.max(45, Math.floor(95 - spd * 6)) === 0) {
-        sonicObstacles.push({ x: 540, w: 22, h: 28 });
-      }
-      if (sonicTimer % 55 === 0) {
-        sonicRingItems.push({ x: 540, y: Math.random() > 0.5 ? 125 : 165, got: false });
-      }
-
+      if (sonicTimer % Math.max(45, Math.floor(95 - spd * 6)) === 0) sonicObstacles.push({ x: 540, w: 22, h: 28 });
+      if (sonicTimer % 55 === 0) sonicRingItems.push({ x: 540, y: Math.random() > 0.5 ? 125 : 165, got: false });
       sonicObstacles.forEach(o => {
         o.x -= spd;
-        if (o.x < 94 && o.x + o.w > 66 && sonicY + 30 > 206 - o.h) {
-          sonicRunning = false;
-          document.getElementById('sonic-overlay').classList.remove('hidden');
-        }
+        if (o.x < 94 && o.x + o.w > 66 && sonicY + 30 > 206 - o.h) { sonicRunning = false; document.getElementById('sonic-overlay')?.classList.remove('hidden'); }
       });
       sonicObstacles = sonicObstacles.filter(o => o.x > -30);
-
       sonicRingItems.forEach(r => {
         r.x -= spd;
-        if (!r.got && Math.hypot((r.x + 8) - 80, (r.y + 8) - (sonicY + 15)) < 26) {
-          r.got = true;
-          sonicRings++;
-          document.getElementById('sonic-rings').textContent = sonicRings;
-        }
+        if (!r.got && Math.hypot((r.x + 8) - 80, (r.y + 8) - (sonicY + 15)) < 26) { r.got = true; sonicRings++; document.getElementById('sonic-rings').textContent = sonicRings; }
       });
       sonicRingItems = sonicRingItems.filter(r => r.x > -20 && !r.got);
     }
 
     function drawSonic() {
       if (!sCtx) return;
-      sCtx.fillStyle = '#7dd3fc';
-      sCtx.fillRect(0, 0, 520, 240);
-      sCtx.fillStyle = '#22c55e';
-      sCtx.fillRect(0, 204, 520, 10);
-      sCtx.fillStyle = '#92400e';
-      sCtx.fillRect(0, 214, 520, 26);
-
+      sCtx.fillStyle = '#7dd3fc'; sCtx.fillRect(0, 0, 520, 240);
+      sCtx.fillStyle = '#22c55e'; sCtx.fillRect(0, 204, 520, 10);
+      sCtx.fillStyle = '#92400e'; sCtx.fillRect(0, 214, 520, 26);
       const sx = 64, sy = sonicY;
-      sCtx.fillStyle = '#1d4ed8';
-      sCtx.fillRect(sx, sy, 28, 22);
-      sCtx.fillRect(sx - 6, sy + 4, 8, 8);
-      sCtx.fillStyle = '#fed7aa';
-      sCtx.fillRect(sx + 14, sy + 8, 12, 10);
-      sCtx.fillStyle = '#ef4444';
-      sCtx.fillRect(sx + 2, sy + 22, 10, 8);
-      sCtx.fillRect(sx + 14, sy + 22, 10, 8);
-
+      sCtx.fillStyle = '#1d4ed8'; sCtx.fillRect(sx, sy, 28, 22); sCtx.fillRect(sx - 6, sy + 4, 8, 8);
+      sCtx.fillStyle = '#fed7aa'; sCtx.fillRect(sx + 14, sy + 8, 12, 10);
+      sCtx.fillStyle = '#ef4444'; sCtx.fillRect(sx + 2, sy + 22, 10, 8); sCtx.fillRect(sx + 14, sy + 22, 10, 8);
       sCtx.fillStyle = '#facc15';
-      sonicRingItems.forEach(r => {
-        sCtx.beginPath();
-        sCtx.arc(r.x + 8, r.y + 8, 8, 0, Math.PI * 2);
-        sCtx.fill();
-        sCtx.strokeStyle = '#ca8a04';
-        sCtx.stroke();
-      });
-
+      sonicRingItems.forEach(r => { sCtx.beginPath(); sCtx.arc(r.x + 8, r.y + 8, 8, 0, Math.PI * 2); sCtx.fill(); sCtx.strokeStyle = '#ca8a04'; sCtx.stroke(); });
       sCtx.fillStyle = '#334155';
-      sonicObstacles.forEach(o => {
-        sCtx.beginPath();
-        sCtx.moveTo(o.x, 206);
-        sCtx.lineTo(o.x + o.w / 2, 206 - o.h);
-        sCtx.lineTo(o.x + o.w, 206);
-        sCtx.closePath();
-        sCtx.fill();
-      });
+      sonicObstacles.forEach(o => { sCtx.beginPath(); sCtx.moveTo(o.x, 206); sCtx.lineTo(o.x + o.w / 2, 206 - o.h); sCtx.lineTo(o.x + o.w, 206); sCtx.closePath(); sCtx.fill(); });
     }
 
-    function sonicLoop() {
-      updateSonic();
-      drawSonic();
-      requestAnimationFrame(sonicLoop);
-    }
+    function sonicLoop() { updateSonic(); drawSonic(); requestAnimationFrame(sonicLoop); }
 
-    // Variáveis de estado do Sudoku (recuperação caso tenham sido removidas)
-    if (typeof sudokuLevel === 'undefined') var sudokuLevel = 'normal';
-    if (typeof sudokuSolution === 'undefined') var sudokuSolution = [];
-    if (typeof sudokuPuzzle === 'undefined') var sudokuPuzzle = [];
-    if (typeof sudokuBoard === 'undefined') var sudokuBoard = [];
-    if (typeof sudokuSelected === 'undefined') var sudokuSelected = null;
-
-    // Compatibilidade com o botão antigo "Próxima carta ->" usando a pilha empilhada
-    function nextPackCard() {
-      const stack = document.getElementById('pokemon-card-stack');
-      const topCard = stack ? stack.lastElementChild : null;
-      if (topCard && typeof dismissTopCard === 'function') {
-        dismissTopCard(topCard, 1);
-      } else if (typeof renderCardStack === 'function') {
-        renderCardStack();
-      }
-    }
+    window.switchTab = switchTab;
+    window.switchGameTab = switchGameTab;
+    window.openLetterModal = openLetterModal;
+    window.closeLetterModal = closeLetterModal;
+    window.resetGame = resetGame;
+    window.togglePlay = togglePlay;
+    window.prevTrack = prevTrack;
+    window.nextTrack = nextTrack;
+    window.openPack = openPack;
+    window.closePackPreview = closePackPreview;
+    window.resetPacks = resetPacks;
     window.nextPackCard = nextPackCard;
-
     window.selectSudokuLevel = selectSudokuLevel;
     window.inputSudokuNum = inputSudokuNum;
     window.newSudokuGame = newSudokuGame;
@@ -1646,13 +1391,14 @@
     window.sonicJump = sonicJump;
 
     window.onload = function () {
-      if (typeof initGameState === 'function') initGameState();
-      if (typeof resizeGameCanvas === 'function') resizeGameCanvas();
-      if (typeof loadTrack === 'function') loadTrack(false);
-      if (typeof renderPacks === 'function') renderPacks();
-      loadOrCreateSudoku();
-      if (typeof gameLoop === 'function') requestAnimationFrame(gameLoop);
-      requestAnimationFrame(sonicLoop);
+      const safe = (fn) => { try { fn(); } catch (err) { console.error(err); } };
+      safe(() => initGameState());
+      safe(() => resizeGameCanvas());
+      safe(() => loadTrack(false));
+      safe(() => renderPacks());
+      safe(() => loadOrCreateSudoku());
+      safe(() => requestAnimationFrame(gameLoop));
+      safe(() => requestAnimationFrame(sonicLoop));
     };
   </script>
 </body>
