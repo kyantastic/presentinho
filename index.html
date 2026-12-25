@@ -466,7 +466,6 @@
         <div class="space-y-2.5" id="playlist-list"></div>
       </div>
     </section>
-    <!-- ==================== ABA 4: SOBRE VOCÊ (PACOTINHOS POKÉMON) ==================== -->
     <section id="tab-mural" class="tab-content">
       <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-10 shadow-lg border border-pastel-baby/60 text-center max-w-2xl mx-auto">
         <div class="mb-5">
@@ -478,19 +477,23 @@
           <span id="packs-counter">5</span> pacotinho(s) restante(s)
         </div>
 
-        <!-- Grade dos 5 Pacotinhos -->
+        <!-- Grade dos 5 Pacotinhos (todos usando o mesmo desenho img/pacote.png) -->
         <div id="packs-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6"></div>
 
-        <!-- Carta revelada do pacote aberto -->
-        <div id="pack-reveal-area" class="hidden bg-pastel-bg border-2 border-pastel-accent rounded-3xl p-6 mb-6 shadow-inner">
-          <p id="pack-card-progress" class="text-xs font-bold text-pastel-pink uppercase tracking-wider mb-2">Carta 1 de 5</p>
-          <div class="min-h-[120px] flex flex-col items-center justify-center bg-white rounded-2xl p-5 border-2 border-dashed border-pastel-baby mb-4">
-            <span class="text-3xl mb-2">💖</span>
-            <p id="pack-card-text" class="font-display text-lg sm:text-xl font-semibold text-pastel-plum"></p>
+        <!-- Pilha de cartinhas empilhadas do pacote aberto -->
+        <div id="pack-reveal-area" class="hidden bg-pastel-bg border-2 border-pastel-accent rounded-3xl p-5 sm:p-6 mb-6 shadow-inner">
+          <div class="flex items-center justify-between mb-3">
+            <p id="pack-card-progress" class="text-xs font-bold text-pastel-pink uppercase tracking-wider">Pacote 1 • Restam 5</p>
+            <button type="button" onclick="closePackPreview()" class="text-xs font-semibold text-pastel-muted hover:text-pastel-plum underline">
+              Voltar aos pacotes
+            </button>
           </div>
-          <button id="btn-next-card" onclick="nextPackCard()" class="font-display font-bold text-sm bg-pastel-pink hover:bg-pastel-accent text-white px-6 py-3 rounded-2xl shadow transition active:scale-95">
-            Próxima carta →
-          </button>
+
+          <div id="pokemon-card-stack" class="relative h-[230px] sm:h-[250px] max-w-[300px] mx-auto mb-3 select-none"></div>
+
+          <p class="text-xs text-pastel-muted">
+            Toque ou clique na cartinha do topo para jogar ela para o lado!
+          </p>
         </div>
 
         <!-- Final: acabou o dinheiro e os pacotes -->
@@ -503,7 +506,7 @@
           <p class="font-display text-lg sm:text-xl font-bold text-pastel-plum leading-relaxed mb-4">
             "acabou o dinheiro... e os meus pacotes... mas eu te amo muito, bebê!"
           </p>
-          <button onclick="resetPacks()" class="text-xs font-display font-semibold bg-white text-pastel-plum border border-pastel-baby px-5 py-2.5 rounded-full hover:bg-pastel-bg transition">
+          <button type="button" onclick="resetPacks()" class="text-xs font-display font-semibold bg-white text-pastel-plum border border-pastel-baby px-5 py-2.5 rounded-full hover:bg-pastel-bg transition">
             Abrir os pacotinhos de novo ↻
           </button>
         </div>
@@ -1164,8 +1167,7 @@
     });
     audioEl.addEventListener('ended', nextTrack);
 
-    // [EDITE AQUI 3: PACOTINHOS "SOBRE VOCÊ" (5 pacotes x 5 motivos)]
-      const pokemonPacks = [
+    const pokemonPacks = [
       [
         "Seu jeito único de ver as coisas e de falar sobre o que sente.",
         "A paciência e o carinho que você tem nas nossas conversas.",
@@ -1403,11 +1405,10 @@
     window.openPack = openPack;
     window.closePackPreview = closePackPreview;
     window.resetPacks = resetPacks;
-    
+    ;
 
     function loadOrCreateSudoku() {
-           const saved = localStorage.getItem('manu_sudoku_state_' + sudokuLevel);
-
+      const saved = localStorage.getItem('manu_sudoku_state_' + sudokuLevel);
       if (saved) {
         try {
           const data = JSON.parse(saved);
@@ -1617,42 +1618,26 @@
       drawSonic();
       requestAnimationFrame(sonicLoop);
     }
-function switchGameTab(tab) {
-  document.querySelectorAll('.game-subtab-btn').forEach(btn => {
-    const active = btn.dataset.gtab === tab;
-    btn.classList.toggle('active', active);
-    btn.classList.toggle('bg-pastel-pink', active);
-    btn.classList.toggle('text-white', active);
-    btn.classList.toggle('bg-white', !active);
-    btn.classList.toggle('text-pastel-plum', !active);
-  });
-  document.querySelectorAll('.game-subtab-content').forEach(el => {
-    el.classList.toggle('hidden', el.id !== 'gtab-' + tab);
-    el.classList.toggle('block', el.id === 'gtab-' + tab);
-  });
-  if (tab === 'sudoku' && typeof renderSudokuBoard === 'function') {
-    renderSudokuBoard();
-  }
-}
 
-function selectSudokuLevel(lvl) {
-  if (typeof sudokuLevel !== 'undefined') {
-    sudokuLevel = lvl;
-  }
-  ['normal', 'medio', 'dificil'].forEach(l => {
-    const btn = document.getElementById('sdk-lvl-' + l);
-    if (!btn) return;
-    btn.classList.toggle('bg-pastel-pink', l === lvl);
-    btn.classList.toggle('text-white', l === lvl);
-    btn.classList.toggle('bg-white', l !== lvl);
-    btn.classList.toggle('text-pastel-plum', l !== lvl);
-  });
-  if (typeof loadOrCreateSudoku === 'function') {
-    loadOrCreateSudoku();
-  }
-}
+    // Variáveis de estado do Sudoku (recuperação caso tenham sido removidas)
+    if (typeof sudokuLevel === 'undefined') var sudokuLevel = 'normal';
+    if (typeof sudokuSolution === 'undefined') var sudokuSolution = [];
+    if (typeof sudokuPuzzle === 'undefined') var sudokuPuzzle = [];
+    if (typeof sudokuBoard === 'undefined') var sudokuBoard = [];
+    if (typeof sudokuSelected === 'undefined') var sudokuSelected = null;
 
-    window.switchGameTab = switchGameTab;
+    // Compatibilidade com o botão antigo "Próxima carta ->" usando a pilha empilhada
+    function nextPackCard() {
+      const stack = document.getElementById('pokemon-card-stack');
+      const topCard = stack ? stack.lastElementChild : null;
+      if (topCard && typeof dismissTopCard === 'function') {
+        dismissTopCard(topCard, 1);
+      } else if (typeof renderCardStack === 'function') {
+        renderCardStack();
+      }
+    }
+    window.nextPackCard = nextPackCard;
+
     window.selectSudokuLevel = selectSudokuLevel;
     window.inputSudokuNum = inputSudokuNum;
     window.newSudokuGame = newSudokuGame;
