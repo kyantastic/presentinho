@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para a Manuzis 💖 | Feliz Aniversário!</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka, Quicksand & Press Start 2P (para o jogo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Press+Start+2P&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tone.js para efeitos sonoros suaves e fallback do player -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pastel: {
+              bg: '#FFF0F5',
+              soft: '#FFE4EC',
+              baby: '#FFD1DC',
+              accent: '#FF85A2',
+              pink: '#FF69B4',
+              plum: '#4A2C38',
+              muted: '#8A5E6E'
+            }
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Quicksand', 'sans-serif'],
+            pixel: ['"Press Start 2P"', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos globais fofos e suaves */
+    body {
+      background: linear-gradient(135deg, #FFF0F5 0%, #FFE4EC 50%, #FFD1DC 100%);
+      background-attachment: fixed;
+      color: #4A2C38;
+      font-family: 'Quicksand', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Animação suave de entrada das abas */
+    .tab-content {
+      display: none;
+      animation: fadeSlideIn 0.35s ease-out forwards;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Decoração de fundo com coraçõezinhos sutis */
+    .floating-heart {
+      position: fixed;
+      font-size: 1.2rem;
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp 12s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(105vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.25; }
+      90% { opacity: 0.25; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Botão de navegação ativo */
+    .nav-btn.active {
+      background-color: #FF69B4;
+      color: #ffffff;
+      box-shadow: 0 6px 15px rgba(255, 105, 180, 0.35);
+      transform: translateY(-2px);
+    }
+
+    /* Envelope 3D fofo */
+    .envelope-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .envelope-card:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      box-shadow: 0 14px 28px rgba(255, 105, 180, 0.25);
+    }
+
+    /* Vinheta vermelha de proximidade do Marretão */
+    #danger-vignette {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      border-radius: 0.75rem;
+      box-shadow: inset 0 0 80px 30px rgba(220, 20, 60, 0);
+      background: radial-gradient(circle, transparent 45%, rgba(220, 20, 60, 0.7) 100%);
+      opacity: 0;
+      transition: opacity 0.15s ease-out;
+      z-index: 10;
+    }
+
+    /* Pixel art nítido no Canvas */
+    #gameCanvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      touch-action: none;
+    }
+
+    /* Barras do equalizador do MP4 */
+    .eq-bar {
+      width: 6px;
+      background: #FF69B4;
+      border-radius: 9999px;
+      height: 12px;
+      transition: height 0.15s ease;
+    }
+    .playing .eq-bar:nth-child(1) { animation: eqBounce 0.6s ease-in-out infinite alternate; }
+    .playing .eq-bar:nth-child(2) { animation: eqBounce 0.45s ease-in-out infinite alternate 0.1s; }
+    .playing .eq-bar:nth-child(3) { animation: eqBounce 0.7s ease-in-out infinite alternate 0.2s; }
+    .playing .eq-bar:nth-child(4) { animation: eqBounce 0.5s ease-in-out infinite alternate 0.15s; }
+    .playing .eq-bar:nth-child(5) { animation: eqBounce 0.65s ease-in-out infinite alternate 0.05s; }
+    @keyframes eqBounce {
+      0% { height: 10px; }
+      100% { height: 48px; }
+    }
+
+    /* Partícula de coração no Mural */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.5rem;
+      z-index: 50;
+      animation: burstFade 1.1s ease-out forwards;
+    }
+    @keyframes burstFade {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.4); }
+    }
+
+    /* Botões de controle do jogo (estilo arcade) */
+    .game-ctrl-btn {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: manipulation;
+    }
+    .game-ctrl-btn:active {
+      transform: scale(0.92);
+      background-color: #FF69B4;
+      color: white;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between relative pb-20 md:pb-8">
+
+  <!-- Decoração de fundo sutil -->
+  <div id="bg-hearts" aria-hidden="true"></div>
+
+  <!-- Conteúdo Principal -->
+  <div class="relative z-10 max-w-4xl w-full mx-auto px-4 pt-6 sm:pt-10 flex-grow">
+
+    <!-- Cabeçalho -->
+    <header class="text-center mb-6 sm:mb-8">
+      <div class="inline-block bg-white/80 backdrop-blur-sm px-4 py-1 rounded-full text-xs sm:text-sm font-semibold text-pastel-pink shadow-sm mb-3 border border-pastel-baby">
+        30 de Dezembro • Feliz Aniversário! 🎂
+      </div>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold text-pastel-plum tracking-tight">
+        Para a Manuzis <span class="text-pastel-pink">💖</span>
+      </h1>
+      <p class="mt-2 text-sm sm:text-base text-pastel-muted font-medium">
+        Um cantinho feito com carinho pra você.
+      </p>
+    </header>
+
+    <!-- Navegação Desktop (Top Tabs) -->
+    <nav class="hidden md:flex justify-center gap-3 mb-8 bg-white/75 backdrop-blur-md p-2 rounded-2xl shadow-sm border border-white max-w-xl mx-auto">
+      <button onclick="switchTab('cartinhas')" data-tab="cartinhas" class="nav-btn active flex items-center gap-2 px-5 py-2.5 rounded-xl font-display font-medium text-sm transition-all text-pastel-plum hover:bg-pastel-soft">
+        <span>💌</span> Cartinhas
+      </button>
+      <button onclick="switchTab('minigames')" data-tab="minigames" class="nav-btn flex items-center gap-2 px-5 py-2.5 rounded-xl font-display font-medium text-sm transition-all text-pastel-plum hover:bg-pastel-soft">
+        <span>🎮</span> Mini Games
+      </button>
+      <button onclick="switchTab('playlist')" data-tab="playlist" class="nav-btn flex items-center gap-2 px-5 py-2.5 rounded-xl font-display font-medium text-sm transition-all text-pastel-plum hover:bg-pastel-soft">
+        <span>🎵</span> Playlist
+      </button>
+      <button onclick="switchTab('mural')" data-tab="mural" class="nav-btn flex items-center gap-2 px-5 py-2.5 rounded-xl font-display font-medium text-sm transition-all text-pastel-plum hover:bg-pastel-soft">
+        <span>✨</span> Mural
+      </button>
+    </nav>
+
+    <!-- ==================== ABA 1: CARTINHAS ==================== -->
+    <section id="tab-cartinhas" class="tab-content active">
+      <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-lg border border-pastel-baby/60">
+        <div class="text-center mb-6">
+          <h2 class="font-display text-2xl font-bold text-pastel-plum">Suas Cartinhas 💌</h2>
+          <p class="text-sm text-pastel-muted mt-1">Toque em um envelope para abrir e ler com calma.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <!-- Carta 1 -->
+          <button onclick="openLetterModal(0)" class="envelope-card text-left bg-pastel-bg border-2 border-pastel-baby rounded-2xl p-5 flex flex-col items-center justify-center gap-3 shadow-sm cursor-pointer">
+            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl shadow-inner border border-pastel-baby">
+              💖
+            </div>
+            <div class="text-center">
+              <h3 class="font-display font-semibold text-lg text-pastel-plum">Carta #01</h3>
+              <p class="text-xs text-pastel-muted mt-0.5">Para o seu dia especial</p>
+            </div>
+            <span class="mt-1 inline-block text-xs font-bold text-white bg-pastel-accent px-4 py-1 rounded-full">
+              Abrir
+            </span>
+          </button>
+
+          <!-- Carta 2 -->
+          <button onclick="openLetterModal(1)" class="envelope-card text-left bg-pastel-bg border-2 border-pastel-baby rounded-2xl p-5 flex flex-col items-center justify-center gap-3 shadow-sm cursor-pointer">
+            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl shadow-inner border border-pastel-baby">
+              🌙
+            </div>
+            <div class="text-center">
+              <h3 class="font-display font-semibold text-lg text-pastel-plum">Carta #02</h3>
+              <p class="text-xs text-pastel-muted mt-0.5">Quando a saudade apertar</p>
+            </div>
+            <span class="mt-1 inline-block text-xs font-bold text-white bg-pastel-accent px-4 py-1 rounded-full">
+              Abrir
+            </span>
+          </button>
+
+          <!-- Carta 3 -->
+          <button onclick="openLetterModal(2)" class="envelope-card text-left bg-pastel-bg border-2 border-pastel-baby rounded-2xl p-5 flex flex-col items-center justify-center gap-3 shadow-sm cursor-pointer">
+            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center text-3xl shadow-inner border border-pastel-baby">
+              🌸
+            </div>
+            <div class="text-center">
+              <h3 class="font-display font-semibold text-lg text-pastel-plum">Carta #03</h3>
+              <p class="text-xs text-pastel-muted mt-0.5">Sobre o quanto você é incrível</p>
+            </div>
+            <span class="mt-1 inline-block text-xs font-bold text-white bg-pastel-accent px-4 py-1 rounded-full">
+              Abrir
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 2: MINI GAMES (MARRETÃO) ==================== -->
+    <section id="tab-minigames" class="tab-content">
+      <div class="bg-white/95 backdrop-blur-sm rounded-3xl p-5 sm:p-7 shadow-lg border border-pastel-baby/60">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h2 class="font-pixel text-base sm:text-lg text-pastel-plum leading-relaxed">MARRETÃO <span class="text-pastel-pink">P&amp;B</span></h2>
+            <p class="text-xs text-pastel-muted">Hackeie os 3 PCs nas salas abertas e fuja do bicho!</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="pc-counter" class="font-pixel text-xs bg-pastel-plum text-white px-3 py-2 rounded-xl shadow">
+              PCs: 0/3
+            </span>
+            <button onclick="resetGame()" class="text-xs font-display font-semibold bg-pastel-soft hover:bg-pastel-baby text-pastel-plum px-3 py-2 rounded-xl transition">
+              Reiniciar
+            </button>
+          </div>
+        </div>
+
+        <!-- Área do Canvas com vinheta de perigo e overlays -->
+        <div class="relative w-full max-w-[520px] mx-auto bg-black rounded-xl overflow-hidden shadow-2xl border-4 border-pastel-plum aspect-square">
+          <canvas id="gameCanvas" class="w-full h-full block"></canvas>
+
+          <!-- Efeito vermelho de proximidade -->
+          <div id="danger-vignette"></div>
+
+          <!-- Overlay: Game Over -->
+          <div id="game-over-overlay" class="hidden absolute inset-0 bg-black/85 flex flex-col items-center justify-center p-6 text-center z-20">
+            <div class="text-4xl mb-3">💥</div>
+            <h3 class="font-pixel text-white text-sm sm:text-base mb-2 leading-relaxed">Você foi pega!</h3>
+            <p class="text-pastel-baby text-xs mb-6">Tenta de novo, Manu! Você consegue escapar.</p>
+            <button onclick="resetGame()" class="font-pixel text-xs bg-pastel-pink hover:bg-pastel-accent text-white px-5 py-3 rounded-xl shadow-lg transition transform active:scale-95">
+              Jogar de novo
+            </button>
+          </div>
+
+          <!-- Overlay: Vitória -->
+          <div id="victory-overlay" class="hidden absolute inset-0 bg-pastel-plum/90 flex flex-col items-center justify-center p-6 text-center z-20">
+            <div class="text-4xl mb-3">🎉</div>
+            <h3 class="font-pixel text-pastel-baby text-sm sm:text-base mb-3 leading-relaxed">Você escapou!</h3>
+            <p class="text-white text-sm font-display mb-6">Parabéns, Manu! Mandou muito bem! 💖</p>
+            <button onclick="resetGame()" class="font-pixel text-xs bg-white text-pastel-plum hover:bg-pastel-soft px-5 py-3 rounded-xl shadow-lg transition transform active:scale-95">
+              Jogar de novo
+            </button>
+          </div>
+        </div>
+
+        <!-- Dica de controles desktop -->
+        <p class="hidden sm:block text-center text-xs text-pastel-muted mt-3">
+          Use <strong>WASD</strong> ou <strong>Setas</strong> para andar • Segure <strong>ESPAÇO</strong> ou <strong>E</strong> perto de um PC para hackear.
+        </p>
+
+        <!-- Controles Touch / Mobile -->
+        <div class="mt-5 flex items-center justify-between gap-4 max-w-[440px] mx-auto px-2 select-none">
+          <div class="grid grid-cols-3 gap-1.5" aria-label="Controles de direção">
+            <div></div>
+            <button id="btn-up" aria-label="Mover para cima" class="game-ctrl-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-pastel-soft border-2 border-pastel-baby text-pastel-plum font-bold text-lg shadow flex items-center justify-center">▲</button>
+            <div></div>
+            <button id="btn-left" aria-label="Mover para esquerda" class="game-ctrl-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-pastel-soft border-2 border-pastel-baby text-pastel-plum font-bold text-lg shadow flex items-center justify-center">◀</button>
+            <button id="btn-down" aria-label="Mover para baixo" class="game-ctrl-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-pastel-soft border-2 border-pastel-baby text-pastel-plum font-bold text-lg shadow flex items-center justify-center">▼</button>
+            <button id="btn-right" aria-label="Mover para direita" class="game-ctrl-btn w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-pastel-soft border-2 border-pastel-baby text-pastel-plum font-bold text-lg shadow flex items-center justify-center">▶</button>
+          </div>
+
+          <button id="btn-hack" aria-label="Segurar para hackear PC" class="game-ctrl-btn px-6 py-7 sm:px-7 sm:py-8 rounded-2xl bg-pastel-accent border-2 border-pastel-pink text-white font-pixel text-[10px] sm:text-xs shadow-lg flex flex-col items-center justify-center gap-2">
+            <span class="text-2xl">💻</span>
+            <span>HACKEAR (E)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 3: PLAYLIST (MP4/MP3 PLAYER) ==================== -->
+    <section id="tab-playlist" class="tab-content">
+      <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 shadow-lg border border-pastel-baby/60 max-w-2xl mx-auto">
+        <div class="text-center mb-6">
+          <h2 class="font-display text-2xl font-bold text-pastel-plum">Nossa Playlist 🎧</h2>
+          <p class="text-sm text-pastel-muted mt-1">Músicas que sempre me fazem lembrar de você.</p>
+        </div>
+
+        <div id="mp4-player" class="bg-pastel-bg border-4 border-pastel-baby rounded-3xl p-5 shadow-inner mb-6">
+          <div class="bg-pastel-plum rounded-2xl p-6 text-center text-white relative overflow-hidden mb-5 min-h-[180px] flex flex-col items-center justify-center">
+            <div class="text-5xl mb-3" id="player-cover-emoji">💿</div>
+            <h3 id="player-title" class="font-display font-bold text-xl">Carregando música...</h3>
+            <p id="player-artist" class="text-pastel-baby text-xs mt-0.5">Artista</p>
+
+            <div class="flex items-end justify-center gap-1.5 h-12 mt-4">
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+              <div class="eq-bar"></div>
+            </div>
+
+            <span id="player-mode-badge" class="hidden absolute top-3 right-3 text-[10px] bg-white/15 px-2 py-0.5 rounded-full">
+              Modo Preview
+            </span>
+          </div>
+
+          <div class="bg-white rounded-xl p-3.5 mb-4 border border-pastel-baby/70 text-center">
+            <p class="text-xs font-bold text-pastel-pink uppercase tracking-wide mb-1">Por que me lembra você</p>
+            <p id="player-dedication" class="text-sm text-pastel-plum italic">"..."</p>
+          </div>
+
+          <div class="mb-4">
+            <div class="w-full h-2.5 bg-pastel-baby/60 rounded-full overflow-hidden cursor-pointer" id="progress-container">
+              <div id="progress-bar" class="h-full bg-pastel-pink w-0 transition-all duration-150 rounded-full"></div>
+            </div>
+            <div class="flex justify-between text-xs font-semibold text-pastel-muted mt-1.5">
+              <span id="time-current">0:00</span>
+              <span id="time-duration">0:30</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-5">
+            <button onclick="prevTrack()" aria-label="Música anterior" class="w-12 h-12 rounded-full bg-white border-2 border-pastel-baby text-pastel-plum hover:bg-pastel-soft flex items-center justify-center shadow transition active:scale-95 text-lg">
+              ⏮
+            </button>
+            <button onclick="togglePlay()" id="btn-play-pause" aria-label="Tocar ou pausar" class="w-16 h-16 rounded-full bg-pastel-pink text-white hover:bg-pastel-accent flex items-center justify-center shadow-lg transition active:scale-95 text-2xl">
+              ▶
+            </button>
+            <button onclick="nextTrack()" aria-label="Próxima música" class="w-12 h-12 rounded-full bg-white border-2 border-pastel-baby text-pastel-plum hover:bg-pastel-soft flex items-center justify-center shadow transition active:scale-95 text-lg">
+              ⏭
+            </button>
+          </div>
+
+          <audio id="audio-element" preload="metadata"></audio>
+        </div>
+
+        <div class="space-y-2.5" id="playlist-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 4: MURAL DE MOTIVOS ==================== -->
+    <section id="tab-mural" class="tab-content">
+      <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-6 sm:p-10 shadow-lg border border-pastel-baby/60 text-center max-w-2xl mx-auto">
+        <div class="mb-6">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-pastel-plum">Motivos que eu amo você 💌</h2>
+          <p class="text-sm text-pastel-muted mt-1">Sempre que precisar de um lembrete, clica aqui embaixo.</p>
+        </div>
+
+        <div class="inline-block bg-pastel-soft px-4 py-1.5 rounded-full text-xs font-bold text-pastel-plum mb-6 border border-pastel-baby">
+          <span id="reasons-counter">0 / 12</span> motivos descobertos
+        </div>
+
+        <div id="reason-card" class="min-h-[160px] bg-pastel-bg border-2 border-dashed border-pastel-accent rounded-3xl p-6 sm:p-8 flex flex-col items-center justify-center mb-7 shadow-inner transition-all duration-300">
+          <span id="reason-emoji" class="text-4xl mb-3">💖</span>
+          <p id="reason-text" class="font-display text-lg sm:text-2xl font-semibold text-pastel-plum leading-snug">
+            Pronta para descobrir o primeiro motivo?
+          </p>
+        </div>
+
+        <button id="btn-draw-reason" onclick="drawReason(event)" class="font-display font-bold text-base sm:text-lg bg-pastel-pink hover:bg-pastel-accent text-white px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition transform active:scale-95">
+          Sortear um motivo ✨
+        </button>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Rodapé discreto -->
+  <footer class="relative z-10 text-center text-xs text-pastel-muted mt-10 px-4">
+    Feito com muito carinho pelo Kyan para a Manuzis 💖
+  </footer>
+
+  <!-- Navegação Mobile (Bottom Bar) -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-pastel-baby px-2 py-2 flex justify-around items-center z-40 shadow-[0_-4px_20px_rgba(255,105,180,0.12)]">
+    <button onclick="switchTab('cartinhas')" data-tab="cartinhas" class="nav-btn active flex flex-col items-center px-3 py-1.5 rounded-xl text-[11px] font-display font-medium text-pastel-plum transition-all">
+      <span class="text-lg">💌</span>
+      <span>Cartinhas</span>
+    </button>
+    <button onclick="switchTab('minigames')" data-tab="minigames" class="nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl text-[11px] font-display font-medium text-pastel-plum transition-all">
+      <span class="text-lg">🎮</span>
+      <span>Marretão</span>
+    </button>
+    <button onclick="switchTab('playlist')" data-tab="playlist" class="nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl text-[11px] font-display font-medium text-pastel-plum transition-all">
+      <span class="text-lg">🎵</span>
+      <span>Playlist</span>
+    </button>
+    <button onclick="switchTab('mural')" data-tab="mural" class="nav-btn flex flex-col items-center px-3 py-1.5 rounded-xl text-[11px] font-display font-medium text-pastel-plum transition-all">
+      <span class="text-lg">✨</span>
+      <span>Mural</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL DE CARTINHAS ==================== -->
+  <div id="letter-modal" class="hidden fixed inset-0 bg-pastel-plum/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" onclick="closeLetterModal(event)">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border-4 border-pastel-baby relative animate-[fadeSlideIn_0.25s_ease-out]" onclick="event.stopPropagation()">
+      <button onclick="closeLetterModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-pastel-soft text-pastel-plum font-bold flex items-center justify-center hover:bg-pastel-baby transition">
+        ✕
+      </button>
+
+      <div class="text-center mb-4">
+        <span id="modal-emoji" class="text-4xl">💌</span>
+        <h3 id="modal-title" class="font-display text-2xl font-bold text-pastel-plum mt-2">Título da Carta</h3>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border-2 border-pastel-baby bg-pastel-bg mb-4">
+        <img id="modal-img" src="" alt="Imagem da cartinha" class="w-full h-auto object-cover" onerror="this.src='https://placehold.co/600x400/FFE4EC/4A2C38?text=Sua+Cartinha+do+Canva+Aqui'" />
+      </div>
+
+      <p id="modal-text" class="text-sm sm:text-base text-pastel-plum leading-relaxed text-center font-medium"></p>
+
+      <div class="mt-6 text-center">
+        <button onclick="closeLetterModal()" class="font-display font-semibold text-sm bg-pastel-accent hover:bg-pastel-pink text-white px-6 py-2.5 rounded-full transition">
+          Fechar cartinha
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPTS ==================== -->
+  <script>
+    (function spawnBgHearts() {
+      const container = document.getElementById('bg-hearts');
+      const icons = ['💖', '💗', '🌸', '✨', '💕'];
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-heart';
+        el.textContent = icons[i % icons.length];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDelay = (Math.random() * 12) + 's';
+        el.style.animationDuration = (10 + Math.random() * 8) + 's';
+        container.appendChild(el);
+      }
+    })();
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      if (tabId === 'minigames') {
+        setTimeout(() => {
+          resizeGameCanvas();
+          drawGame();
+        }, 50);
+      }
+    }
+
+    // [EDITE AQUI 1: CARTINHAS]
+    const lettersData = [
+      {
+        title: "Carta #01 • Feliz Aniversário!",
+        emoji: "💖",
+        imgSrc: "https://placehold.co/600x400/FFD1DC/4A2C38?text=Carta+1+(Substitua+por+img/carta1.png)",
+        text: "Feliz aniversário, Manu! Que esse novo ciclo seja bem mais leve, cheio de paz, saúde e motivos pra sorrir. Eu sou muito grato por ter você na minha vida."
+      },
+      {
+        title: "Carta #02 • Quando a saudade apertar",
+        emoji: "🌙",
+        imgSrc: "https://placehold.co/600x400/FFE4EC/4A2C38?text=Carta+2+(Substitua+por+img/carta2.png)",
+        text: "Mesmo com a distância e a correria dos nossos dias, nunca esquece que eu tô torcendo por você e que o nosso carinho não diminui por nada."
+      },
+      {
+        title: "Carta #03 • O quanto você é incrível",
+        emoji: "🌸",
+        imgSrc: "https://placehold.co/600x400/FFF0F5/4A2C38?text=Carta+3+(Substitua+por+img/carta3.png)",
+        text: "Eu admiro muito a sua força mesmo nos dias difíceis. Você merece todas as coisas boas desse mundo, sem pressa e do jeitinho mais bonito."
+      }
+    ];
+
+    function openLetterModal(index) {
+      const data = lettersData[index];
+      document.getElementById('modal-emoji').textContent = data.emoji;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-img').src = data.imgSrc;
+      document.getElementById('modal-text').textContent = data.text;
+      document.getElementById('letter-modal').classList.remove('hidden');
+    }
+
+    function closeLetterModal() {
+      document.getElementById('letter-modal').classList.add('hidden');
+    }
+
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const vignette = document.getElementById('danger-vignette');
+
+    const MAP_SIZE = 13;
+    const baseMap = [
+      [1,1,1,1,1,1,1,1,1,1,1,1,1],
+      [1,0,0,0,1,0,0,0,1,0,0,0,1],
+      [1,0,1,0,2,0,1,0,1,0,1,0,1],
+      [1,0,0,0,1,0,0,0,0,0,0,0,1],
+      [1,1,0,1,1,1,0,1,1,2,1,1,1],
+      [1,0,0,0,0,0,0,0,1,0,0,0,1],
+      [1,0,1,1,0,1,1,0,1,0,1,0,1],
+      [1,0,0,0,0,0,0,0,0,0,0,0,1],
+      [1,1,1,0,1,1,1,0,1,1,0,1,1],
+      [1,0,0,0,1,0,0,0,1,0,0,0,1],
+      [1,0,1,0,1,0,1,0,2,0,1,0,1],
+      [1,0,0,0,0,0,0,0,1,0,0,0,1],
+      [1,1,1,1,1,1,1,1,1,1,1,1,1],
+    ];
+
+    let player, npc, pcs, gameState, keys, isHackingBtn, tileSize;
+
+    function initGameState() {
+      player = { x: 1.5, y: 1.5, speed: 3.1, size: 0.55 };
+      npc = {
+        x: 11.5,
+        y: 11.5,
+        speed: 1.45,
+        dirX: -1,
+        dirY: 0,
+        size: 0.65,
+        targetCol: 1,
+        targetRow: 11,
+        recentTiles: [],
+        stuckTimer: 0
+      };
+      pcs = [
+        { x: 11.5, y: 1.5, progress: 0, done: false },
+        { x: 1.5,  y: 11.5, progress: 0, done: false },
+        { x: 6.5,  y: 5.5, progress: 0, done: false }
+      ];
+      gameState = 'playing';
+      keys = {};
+      isHackingBtn = false;
+
+      document.getElementById('game-over-overlay').classList.add('hidden');
+      document.getElementById('victory-overlay').classList.add('hidden');
+      vignette.style.opacity = '0';
+      updatePcCounter();
+    }
+
+    function updatePcCounter() {
+      const doneCount = pcs.filter(p => p.done).length;
+      document.getElementById('pc-counter').textContent = `PCs: ${doneCount}/3`;
+    }
+
+    function resizeGameCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const size = Math.max(260, Math.floor(rect.width));
+      canvas.width = size;
+      canvas.height = size;
+      tileSize = canvas.width / MAP_SIZE;
+    }
+
+    function resetGame() {
+      initGameState();
+      resizeGameCanvas();
+      drawGame();
+    }
+
+    function canMoveTo(x, y, halfSize) {
+      const corners = [
+        { cx: x - halfSize, cy: y - halfSize },
+        { cx: x + halfSize, cy: y - halfSize },
+        { cx: x - halfSize, cy: y + halfSize },
+        { cx: x + halfSize, cy: y + halfSize }
+      ];
+      for (const c of corners) {
+        const col = Math.floor(c.cx);
+        const row = Math.floor(c.cy);
+        if (row < 0 || row >= MAP_SIZE || col < 0 || col >= MAP_SIZE) return false;
+        if (baseMap[row][col] !== 0) return false;
+      }
+      return true;
+    }
+
+    function isWalkableTile(col, row) {
+      if (row < 0 || row >= MAP_SIZE || col < 0 || col >= MAP_SIZE) return false;
+      return baseMap[row][col] === 0;
+    }
+
+    function pickNewNpcTarget(currentCol, currentRow) {
+      const candidates = [];
+      for (let r = 1; r < MAP_SIZE - 1; r++) {
+        for (let c = 1; c < MAP_SIZE - 1; c++) {
+          if (baseMap[r][c] !== 0) continue;
+          const dist = Math.hypot(c - currentCol, r - currentRow);
+          if (dist >= 5) candidates.push({ col: c, row: r });
+        }
+      }
+      if (candidates.length === 0) {
+        npc.targetCol = 1;
+        npc.targetRow = 1;
+        return;
+      }
+      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+      npc.targetCol = picked.col;
+      npc.targetRow = picked.row;
+    }
+
+    function getNextStepBFS(startCol, startRow, goalCol, goalRow) {
+      if (startCol === goalCol && startRow === goalRow) return null;
+      const dirs = [
+        { dx: 1, dy: 0 },
+        { dx: -1, dy: 0 },
+        { dx: 0, dy: 1 },
+        { dx: 0, dy: -1 }
+      ];
+      const queue = [{ col: startCol, row: startRow, firstDir: null }];
+      const visited = new Set([`${startCol},${startRow}`]);
+
+      while (queue.length > 0) {
+        const curr = queue.shift();
+        for (const d of dirs) {
+          const nc = curr.col + d.dx;
+          const nr = curr.row + d.dy;
+          const key = `${nc},${nr}`;
+          if (!isWalkableTile(nc, nr) || visited.has(key)) continue;
+          const firstDir = curr.firstDir || d;
+          if (nc === goalCol && nr === goalRow) return firstDir;
+          visited.add(key);
+          queue.push({ col: nc, row: nr, firstDir });
+        }
+      }
+      return null;
+    }
+
+    function updateNpcPatrol(dt) {
+      const col = Math.floor(npc.x);
+      const row = Math.floor(npc.y);
+      const centerX = col + 0.5;
+      const centerY = row + 0.5;
+
+      if (Math.hypot(npc.x - centerX, npc.y - centerY) < 0.14) {
+        const tileKey = `${col},${row}`;
+        if (npc.recentTiles[npc.recentTiles.length - 1] !== tileKey) {
+          npc.recentTiles.push(tileKey);
+          if (npc.recentTiles.length > 6) npc.recentTiles.shift();
+        }
+        if (col === npc.targetCol && row === npc.targetRow) pickNewNpcTarget(col, row);
+        const step = getNextStepBFS(col, row, npc.targetCol, npc.targetRow);
+        if (step) {
+          npc.dirX = step.dx;
+          npc.dirY = step.dy;
+        } else {
+          pickNewNpcTarget(col, row);
+        }
+        if (npc.dirX !== 0) npc.y = centerY;
+        if (npc.dirY !== 0) npc.x = centerX;
+      }
+
+      const halfN = npc.size / 2;
+      const nextNpcX = npc.x + npc.dirX * npc.speed * dt;
+      const nextNpcY = npc.y + npc.dirY * npc.speed * dt;
+
+      if (canMoveTo(nextNpcX, nextNpcY, halfN)) {
+        npc.x = nextNpcX;
+        npc.y = nextNpcY;
+        npc.stuckTimer = 0;
+      } else {
+        npc.stuckTimer += dt;
+        const dirs = [
+          { dx: 1, dy: 0 },
+          { dx: -1, dy: 0 },
+          { dx: 0, dy: 1 },
+          { dx: 0, dy: -1 }
+        ].filter(d => isWalkableTile(col + d.dx, row + d.dy));
+        if (dirs.length > 0) {
+          const preferred = dirs.filter(d => !npc.recentTiles.includes(`${col + d.dx},${row + d.dy}`));
+          const pool = preferred.length > 0 ? preferred : dirs;
+          const chosen = pool[Math.floor(Math.random() * pool.length)];
+          npc.dirX = chosen.dx;
+          npc.dirY = chosen.dy;
+        }
+        if (npc.stuckTimer > 0.6) {
+          pickNewNpcTarget(col, row);
+          npc.stuckTimer = 0;
+        }
+      }
+    }
+
+    function updateGame(dt) {
+      if (gameState !== 'playing') return;
+
+      let vx = 0, vy = 0;
+      if (keys['ArrowUp'] || keys['KeyW']) vy -= 1;
+      if (keys['ArrowDown'] || keys['KeyS']) vy += 1;
+      if (keys['ArrowLeft'] || keys['KeyA']) vx -= 1;
+      if (keys['ArrowRight'] || keys['KeyD']) vx += 1;
+
+      if (vx !== 0 && vy !== 0) {
+        vx *= 0.7071;
+        vy *= 0.7071;
+      }
+
+      const halfP = player.size / 2;
+      const nextX = player.x + vx * player.speed * dt;
+      const nextY = player.y + vy * player.speed * dt;
+      if (canMoveTo(nextX, player.y, halfP)) player.x = nextX;
+      if (canMoveTo(player.x, nextY, halfP)) player.y = nextY;
+
+      const hacking = keys['Space'] || keys['KeyE'] || isHackingBtn;
+      if (hacking) {
+        for (const pc of pcs) {
+          if (pc.done) continue;
+          const dist = Math.hypot(player.x - pc.x, player.y - pc.y);
+          if (dist < 1.15) {
+            pc.progress += dt * 42;
+            if (pc.progress >= 100) {
+              pc.progress = 100;
+              pc.done = true;
+              updatePcCounter();
+              playToneFeedback(587.33, "8n");
+              if (pcs.every(p => p.done)) {
+                gameState = 'victory';
+                document.getElementById('victory-overlay').classList.remove('hidden');
+                vignette.style.opacity = '0';
+              }
+            }
+          }
+        }
+      }
+
+      updateNpcPatrol(dt);
+
+      const dToPlayer = Math.hypot(player.x - npc.x, player.y - npc.y);
+      const maxWarnDist = 4.2;
+      if (dToPlayer < maxWarnDist) {
+        const intensity = Math.min(1, (maxWarnDist - dToPlayer) / maxWarnDist);
+        vignette.style.opacity = (intensity * 0.9).toFixed(2);
+      } else {
+        vignette.style.opacity = '0';
+      }
+
+      if (dToPlayer < 0.55) {
+        gameState = 'gameover';
+        document.getElementById('game-over-overlay').classList.remove('hidden');
+        vignette.style.opacity = '0.9';
+        playToneFeedback(140, "4n");
+      }
+    }
+
+    function drawGame() {
+      if (!tileSize) return;
+      ctx.fillStyle = '#0f0f0f';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (let r = 0; r < MAP_SIZE; r++) {
+        for (let c = 0; c < MAP_SIZE; c++) {
+          const x = c * tileSize;
+          const y = r * tileSize;
+          const cell = baseMap[r][c];
+          if (cell === 1) {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(x, y, tileSize, tileSize);
+            ctx.fillStyle = '#d4d4d4';
+            ctx.fillRect(x + 2, y + 2, tileSize - 4, tileSize - 4);
+            ctx.fillStyle = '#111111';
+            ctx.fillRect(x + 4, y + 4, tileSize - 8, tileSize - 8);
+          } else if (cell === 2) {
+            ctx.fillStyle = '#555555';
+            ctx.fillRect(x, y, tileSize, tileSize);
+            ctx.fillStyle = '#bbbbbb';
+            ctx.fillRect(x + 3, y + tileSize * 0.4, tileSize - 6, tileSize * 0.2);
+          } else {
+            ctx.strokeStyle = '#1d1d1d';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x, y, tileSize, tileSize);
+          }
+        }
+      }
+
+      for (const pc of pcs) {
+        const px = pc.x * tileSize;
+        const py = pc.y * tileSize;
+        const s = tileSize * 0.6;
+        ctx.fillStyle = pc.done ? '#e5e5e5' : '#888888';
+        ctx.fillRect(px - s/2, py - s/2, s, s * 0.72);
+        ctx.fillStyle = pc.done ? '#111111' : '#ffffff';
+        ctx.fillRect(px - s/2 + 3, py - s/2 + 3, s - 6, s * 0.72 - 6);
+        ctx.fillStyle = '#cccccc';
+        ctx.fillRect(px - s/3, py + s * 0.26, s * 0.66, 4);
+
+        if (!pc.done && pc.progress > 0) {
+          ctx.fillStyle = '#000000';
+          ctx.fillRect(px - s/2, py - s/2 - 8, s, 5);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(px - s/2 + 1, py - s/2 - 7, (s - 2) * (pc.progress / 100), 3);
+        }
+      }
+
+      const pSize = tileSize * player.size;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(player.x * tileSize - pSize/2, player.y * tileSize - pSize/2, pSize, pSize);
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(player.x * tileSize - pSize/4, player.y * tileSize - pSize/6, pSize/5, pSize/5);
+      ctx.fillRect(player.x * tileSize + pSize/12, player.y * tileSize - pSize/6, pSize/5, pSize/5);
+
+      const nSize = tileSize * npc.size;
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(npc.x * tileSize - nSize/2, npc.y * tileSize - nSize/2, nSize, nSize);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(npc.x * tileSize - nSize/2, npc.y * tileSize - nSize/2, nSize, nSize);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(npc.x * tileSize - nSize/3.2, npc.y * tileSize - nSize/5, nSize/4, nSize/5);
+      ctx.fillRect(npc.x * tileSize + nSize/12, npc.y * tileSize - nSize/5, nSize/4, nSize/5);
+    }
+
+    let lastTime = 0;
+    function gameLoop(timestamp) {
+      if (!lastTime) lastTime = timestamp;
+      const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
+      lastTime = timestamp;
+      updateGame(dt);
+      drawGame();
+      requestAnimationFrame(gameLoop);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyE'].includes(e.code)) {
+        if (document.getElementById('tab-minigames').classList.contains('active')) e.preventDefault();
+      }
+      keys[e.code] = true;
+    });
+    window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+
+    function bindHoldButton(id, keyCode) {
+      const btn = document.getElementById(id);
+      const start = (e) => { e.preventDefault(); keys[keyCode] = true; };
+      const end = (e) => { e.preventDefault(); keys[keyCode] = false; };
+      btn.addEventListener('touchstart', start, { passive: false });
+      btn.addEventListener('touchend', end, { passive: false });
+      btn.addEventListener('mousedown', start);
+      btn.addEventListener('mouseup', end);
+      btn.addEventListener('mouseleave', end);
+    }
+    bindHoldButton('btn-up', 'ArrowUp');
+    bindHoldButton('btn-down', 'ArrowDown');
+    bindHoldButton('btn-left', 'ArrowLeft');
+    bindHoldButton('btn-right', 'ArrowRight');
+
+    const hackBtn = document.getElementById('btn-hack');
+    const startHack = (e) => { e.preventDefault(); isHackingBtn = true; };
+    const endHack = (e) => { e.preventDefault(); isHackingBtn = false; };
+    hackBtn.addEventListener('touchstart', startHack, { passive: false });
+    hackBtn.addEventListener('touchend', endHack, { passive: false });
+    hackBtn.addEventListener('mousedown', startHack);
+    hackBtn.addEventListener('mouseup', endHack);
+    hackBtn.addEventListener('mouseleave', endHack);
+
+    function playToneFeedback(freq, dur) {
+      try {
+        if (Tone.context.state !== 'running') return;
+        const synth = new Tone.Synth().toDestination();
+        synth.volume.value = -10;
+        synth.triggerAttackRelease(freq, dur);
+      } catch (e) {}
+    }
+
+    // [EDITE AQUI 2: PLAYLIST]
+    const playlist = [
+      {
+        title: "Música Especial #1",
+        artist: "Coloque o nome do artista",
+        emoji: "💗",
+        dedication: "Me lembra a paz de ficar em call com você no fim da noite.",
+        src: "media/musica1.mp3",
+        durationSec: 30
+      },
+      {
+        title: "Música Especial #2",
+        artist: "Coloque o nome do artista",
+        emoji: "🌙",
+        dedication: "Toda vez que toca, penso na gente rindo das mesmas bobagens.",
+        src: "media/musica2.mp3",
+        durationSec: 30
+      },
+      {
+        title: "Música Especial #3",
+        artist: "Coloque o nome do artista",
+        emoji: "✨",
+        dedication: "Porque tudo que eu quero de verdade me lembra você.",
+        src: "media/musica3.mp3",
+        durationSec: 30
+      }
+    ];
+
+    let currentTrackIdx = 0;
+    let isPlaying = false;
+    let simTimer = null;
+    let simCurrentSec = 0;
+    const audioEl = document.getElementById('audio-element');
+    const mp4Card = document.getElementById('mp4-player');
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s.toString().padStart(2, '0')}`;
+    }
+
+    function renderPlaylist() {
+      const listEl = document.getElementById('playlist-list');
+      listEl.innerHTML = '';
+      playlist.forEach((track, i) => {
+        const active = i === currentTrackIdx;
+        const item = document.createElement('button');
+        item.onclick = () => {
+          currentTrackIdx = i;
+          loadTrack(true);
+        };
+        item.className = `w-full text-left p-3.5 rounded-2xl border flex items-center justify-between transition ${active ? 'bg-pastel-soft border-pastel-accent shadow-sm' : 'bg-white border-pastel-baby/50 hover:bg-pastel-bg'}`;
+        item.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="text-2xl">${track.emoji}</span>
+            <div>
+              <p class="font-display font-semibold text-sm text-pastel-plum">${track.title}</p>
+              <p class="text-xs text-pastel-muted">${track.artist}</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-pastel-pink">${active && isPlaying ? 'Tocando' : 'Ouvir'}</span>
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    function loadTrack(autoPlay = false) {
+      const track = playlist[currentTrackIdx];
+      document.getElementById('player-cover-emoji').textContent = track.emoji;
+      document.getElementById('player-title').textContent = track.title;
+      document.getElementById('player-artist').textContent = track.artist;
+      document.getElementById('player-dedication').textContent = `"${track.dedication}"`;
+      document.getElementById('time-duration').textContent = formatTime(track.durationSec);
+      document.getElementById('progress-bar').style.width = '0%';
+      document.getElementById('time-current').textContent = '0:00';
+      document.getElementById('player-mode-badge').classList.add('hidden');
+
+      clearInterval(simTimer);
+      simCurrentSec = 0;
+      audioEl.src = track.src;
+
+      if (autoPlay) startPlayback();
+      else stopPlaybackUI();
+      renderPlaylist();
+    }
+
+    function startPlayback() {
+      isPlaying = true;
+      mp4Card.classList.add('playing');
+      document.getElementById('btn-play-pause').textContent = '⏸';
+
+      audioEl.play().then(() => {
+        document.getElementById('player-mode-badge').classList.add('hidden');
+      }).catch(() => {
+        document.getElementById('player-mode-badge').classList.remove('hidden');
+        clearInterval(simTimer);
+        simTimer = setInterval(() => {
+          const track = playlist[currentTrackIdx];
+          simCurrentSec += 0.25;
+          if (simCurrentSec >= track.durationSec) {
+            nextTrack();
+            return;
+          }
+          document.getElementById('time-current').textContent = formatTime(simCurrentSec);
+          document.getElementById('progress-bar').style.width = `${(simCurrentSec / track.durationSec) * 100}%`;
+        }, 250);
+      });
+      renderPlaylist();
+    }
+
+    function stopPlaybackUI() {
+      isPlaying = false;
+      mp4Card.classList.remove('playing');
+      document.getElementById('btn-play-pause').textContent = '▶';
+      audioEl.pause();
+      clearInterval(simTimer);
+      renderPlaylist();
+    }
+
+    function togglePlay() {
+      if (isPlaying) stopPlaybackUI();
+      else startPlayback();
+    }
+
+    function prevTrack() {
+      currentTrackIdx = (currentTrackIdx - 1 + playlist.length) % playlist.length;
+      loadTrack(isPlaying);
+    }
+
+    function nextTrack() {
+      currentTrackIdx = (currentTrackIdx + 1) % playlist.length;
+      loadTrack(isPlaying);
+    }
+
+    audioEl.addEventListener('timeupdate', () => {
+      if (!audioEl.duration) return;
+      document.getElementById('time-current').textContent = formatTime(audioEl.currentTime);
+      document.getElementById('time-duration').textContent = formatTime(audioEl.duration);
+      document.getElementById('progress-bar').style.width = `${(audioEl.currentTime / audioEl.duration) * 100}%`;
+    });
+    audioEl.addEventListener('ended', nextTrack);
+
+    // [EDITE AQUI 3: MURAL DE MOTIVOS]
+    const reasons = [
+      "Seu jeito único de ver as coisas e de falar sobre o que sente.",
+      "Como a gente consegue rir das mesmas bobagens e memes.",
+      "A paciência e o carinho que você tem nas nossas conversas.",
+      "Sua força enorme, mesmo nos dias que parecem mais difíceis.",
+      "O quanto você me faz querer ser uma pessoa melhor.",
+      "O seu gosto musical e as coisas que você gosta de compartilhar.",
+      "A sensação boa de esperar o fim da noite só pra falar com você.",
+      "Como você consegue me acalmar só por estar ali.",
+      "A sua sinceridade, mesmo quando o assunto é complicado.",
+      "O carinho que você demonstra nos pequenos detalhes.",
+      "Como eu me sinto eu mesmo quando tô conversando com você.",
+      "Simplesmente porque você existe do jeitinho que você é. 💖"
+    ];
+
+    const discovered = new Set();
+
+    function drawReason(event) {
+      if (event) spawnHeartBurst(event.clientX, event.clientY);
+
+      let available = reasons.map((_, i) => i).filter(i => !discovered.has(i));
+      if (available.length === 0) available = reasons.map((_, i) => i);
+      const idx = available[Math.floor(Math.random() * available.length)];
+      discovered.add(idx);
+
+      const card = document.getElementById('reason-card');
+      const textEl = document.getElementById('reason-text');
+      card.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        textEl.textContent = reasons[idx];
+        document.getElementById('reasons-counter').textContent = `${discovered.size} / ${reasons.length}`;
+        card.style.transform = 'scale(1)';
+      }, 150);
+    }
+
+    function spawnHeartBurst(x, y) {
+      const emojis = ['💖', '💗', '💕', '✨', '🌸'];
+      for (let i = 0; i < 8; i++) {
+        const el = document.createElement('div');
+        el.className = 'burst-heart';
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        const angle = (Math.PI * 2 * i) / 8;
+        const dist = 50 + Math.random() * 50;
+        el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        el.style.setProperty('--dy', `${Math.sin(angle) * dist - 20}px`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1100);
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (document.getElementById('tab-minigames').classList.contains('active')) {
+        resizeGameCanvas();
+        drawGame();
+      }
+    });
+
+    window.onload = function () {
+      initGameState();
+      resizeGameCanvas();
+      loadTrack(false);
+      requestAnimationFrame(gameLoop);
+    };
+  </script>
+</body>
+</html>
