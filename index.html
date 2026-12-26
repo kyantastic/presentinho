@@ -1131,7 +1131,7 @@
         cardEl.style.zIndex = String(40 - i);
         cardEl.innerHTML = `
           <div class="flex items-center justify-between text-[11px] font-bold text-pastel-pink uppercase tracking-wider"><span>★ ${cardData.number}</span><span>POKELOVE</span></div>
-          <div class="my-auto py-3"><div class="text-3xl mb-2">💖</div><p class="font-display text-base sm:text-lg font-semibold text-pastel-plum leading-snug">${cardData.text}</p></div>
+          <div class="my-auto py-3"><div class="text-3xl mb-2"></div><p class="font-display text-base sm:text-lg font-semibold text-pastel-plum leading-snug">${cardData.text}</p></div>
           <div class="text-[10px] text-pastel-muted font-semibold">${isTop ? 'Clique para deslizar →' : ''}</div>
         `;
         if (isTop) {
@@ -1262,7 +1262,7 @@
       localStorage.setItem('manu_sudoku_last_' + sudokuLevel, JSON.stringify(sudokuSolution));
       saveSudokuState();
       const statusEl = document.getElementById('sudoku-status');
-      if (statusEl) statusEl.textContent = 'Novo jogo gerado! ✨';
+      if (statusEl) statusEl.textContent = 'Novo jogo feito! Boa sorte, amorzinho.';
       renderSudokuBoard();
     }
 
@@ -1295,7 +1295,7 @@
       renderSudokuBoard();
       if (sudokuBoard.every((row, ri) => row.every((v, ci) => v === sudokuSolution[ri][ci]))) {
         const statusEl = document.getElementById('sudoku-status');
-        if (statusEl) statusEl.textContent = 'Parabéns, Manu! Você completou! Gerando um novo diferente... 🎉';
+        if (statusEl) statusEl.textContent = 'BOA AMOR, TU COMPLETOUU! Já tô fazendo outro...';
         localStorage.removeItem('manu_sudoku_state_' + sudokuLevel);
         setTimeout(() => newSudokuGame(true), 2200);
       }
